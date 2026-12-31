@@ -1,0 +1,164 @@
+<view class="page-deities">
+  <view class="deities-head">
+    <text class="eyebrow">CHOOSE &amp; REMEMBER</text>
+    <text class="deities-title serif">择一位所敬所念</text>
+    <text class="deities-desc">从预设对象中诚心选择，或为已故亲友留一处安放思念的位置。</text>
+  </view>
+
+  <view class="page-pad">
+    <view class="demo-banner" wx:if="{{demoMode}}">
+      <view class="demo-dot"></view>
+      <text class="demo-text">演示模式 · 数据暂存本机，连接后端后使用 MySQL</text>
+      <text class="demo-action" bindtap="onBannerRetry">重试</text>
+    </view>
+
+    <!-- 分类切换 -->
+    <view class="seg-tabs">
+      <view
+        class="seg-tab {{activeTab === item.key ? 'seg-tab--active' : ''}}"
+        wx:for="{{tabs}}"
+        wx:key="key"
+        data-tab="{{item.key}}"
+        bindtap="onTabTap"
+      >
+        <text class="seg-label">{{item.label}}</text>
+        <text class="seg-count">{{item.key === 'preset' ? allPresets.length : customs.length}}</text>
+      </view>
+    </view>
+
+    <!-- 搜索 -->
+    <view class="search-bar">
+      <view class="search-icon"></view>
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        placeholder="{{activeTab === 'preset' ? '搜索对象名称或分类' : '搜索姓名或关系'}}"
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        maxlength="20"
+      />
+      <view class="search-clear" wx:if="{{keyword}}" bindtap="onClearSearch">×</view>
+    </view>
+
+    <!-- 加载态 -->
+    <view class="deities-skeleton" wx:if="{{loadState === 'loading'}}">
+      <view class="skeleton dsk-card" wx:for="{{skeletonItems}}" wx:key="*this"></view>
+    </view>
+
+    <!-- 错误态 -->
+    <view class="card state-box" wx:elif="{{loadState === 'error'}}">
+      <view class="state-seal">缓</view>
+      <text class="state-title">祭拜对象暂未请到</text>
+      <text class="state-desc">{{errorMessage}}</text>
+      <button class="btn btn--primary btn--sm state-btn" hover-class="btn-hover" bindtap="onRetry">重新加载</button>
+    </view>
+
+    <!-- 正常内容 -->
+    <block wx:else>
+      <!-- 预设对象 -->
+      <block wx:if="{{activeTab === 'preset'}}">
+        <view class="preset-grid" wx:if="{{filteredPresets.length > 0}}">
+          <view
+            class="deity-card"
+            wx:for="{{filteredPresets}}"
+            wx:key="id"
+            data-index="{{index}}"
+            bindtap="onPresetTap"
+            hover-class="deity-card--hover"
+          >
+            <view class="deity-card-art">
+              <image class="deity-art-img" src="/assets/roles/{{item.slug}}.jpg" mode="aspectFill" />
+              <text class="deity-cat">{{item.category}}</text>
+              <view class="emblem emblem--sm emblem--{{item.theme}} deity-card-seal">{{item.emblem}}</view>
+            </view>
+            <text class="deity-name serif">{{item.name}}</text>
+            <text class="deity-title">{{item.title}}</text>
+            <text class="deity-bless">{{item.blessing}}</text>
+            <view class="deity-card-foot">
+              <view class="deity-tags">
+                <text class="deity-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+              </view>
+              <view class="deity-go">
+                <text>敬香</text>
+                <text class="deity-go-arrow">→</text>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="card state-box" wx:else>
+          <view class="state-seal">寻</view>
+          <text class="state-title">没有找到相关对象</text>
+          <text class="state-desc">换一个关键词，或为想念的人添加一个自定义对象。</text>
+          <button class="btn btn--ghost btn--sm state-btn" hover-class="btn-hover" wx:if="{{keyword}}" bindtap="onClearSearch">清空搜索</button>
+        </view>
+
+        <view class="add-link-card" wx:if="{{filteredPresets.length > 0}}" bindtap="onAddCustom" hover-class="tap-hover">
+          <view class="add-link-left">
+            <text class="add-link-title">想祭拜的对象不在其中？</text>
+            <text class="add-link-desc">可为已故亲友添加自定义对象</text>
+          </view>
+          <text class="add-link-cta">添加 →</text>
+        </view>
+      </block>
+
+      <!-- 我的对象 -->
+      <block wx:else>
+        <view class="add-card" bindtap="onAddCustom" hover-class="tap-hover">
+          <view class="add-plus">＋</view>
+          <view class="add-copy">
+            <text class="add-title">添加自定义祭拜对象</text>
+            <text class="add-desc">为已故亲友留一处安放思念的位置</text>
+          </view>
+          <text class="add-arrow">→</text>
+        </view>
+
+        <view class="card state-box custom-empty" wx:if="{{customs.length === 0}}">
+          <view class="state-seal">念</view>
+          <text class="state-title">还没有自定义对象</text>
+          <text class="state-desc">写下长辈的姓名与关系，之后便可随时为他（她）点一炷清香。</text>
+          <button class="btn btn--primary btn--sm state-btn" hover-class="btn-hover" bindtap="onAddCustom">添加祭拜对象</button>
+        </view>
+
+        <view class="card state-box" wx:elif="{{filteredCustoms.length === 0}}">
+          <view class="state-seal">寻</view>
+          <text class="state-title">没有找到相关对象</text>
+          <text class="state-desc">换一个姓名或关系关键词再试试。</text>
+          <button class="btn btn--ghost btn--sm state-btn" hover-class="btn-hover" bindtap="onClearSearch">清空搜索</button>
+        </view>
+
+        <view class="custom-list" wx:else>
+          <view
+            class="custom-card card"
+            wx:for="{{filteredCustoms}}"
+            wx:key="id"
+            data-index="{{index}}"
+            bindtap="onCustomTap"
+            hover-class="tap-hover"
+          >
+            <view class="emblem emblem--ink emblem--sm">{{item.emblem}}</view>
+            <view class="custom-info">
+              <view class="custom-name-row">
+                <text class="custom-name serif">{{item.name}}</text>
+                <text class="custom-rel">{{item.relation}}</text>
+              </view>
+              <text class="custom-years" wx:if="{{item.yearsText}}">{{item.yearsText}}</text>
+              <text class="custom-note" wx:if="{{item.note}}">{{item.note}}</text>
+              <text class="custom-count">已敬香 {{item.offeringCount}} 次</text>
+            </view>
+            <view class="custom-actions">
+              <view class="custom-action" data-index="{{index}}" catchtap="onEditCustom" hover-class="custom-action--hover">编辑</view>
+              <view
+                class="custom-action custom-action--danger {{deletingId === item.id ? 'custom-action--busy' : ''}}"
+                data-index="{{index}}"
+                catchtap="onDeleteCustom"
+                hover-class="custom-action--hover"
+              >{{deletingId === item.id ? '删除中' : '删除'}}</view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+  </view>
+</view>

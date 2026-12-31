@@ -1,0 +1,166 @@
+.login-page {
+  min-height: 100vh;
+  padding: 96rpx 44rpx 80rpx;
+  box-sizing: border-box;
+  background: radial-gradient(120% 60% at 50% 0%, #f7f1e4 0%, #f1e9d9 46%, #ece2cf 100%);
+}
+
+.login-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 56rpx;
+}
+
+.login-mark {
+  display: flex;
+  width: 116rpx;
+  height: 116rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 30rpx;
+  background: linear-gradient(145deg, #7c4d22 0%, #b98543 58%, #d2a765 100%);
+  color: #fff7e8;
+  font-size: 56rpx;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.22);
+  box-shadow: 0 14rpx 30rpx rgba(38, 32, 24, 0.16);
+}
+
+.login-title {
+  margin-top: 26rpx;
+  color: #22302b;
+  font-size: 46rpx;
+  font-weight: 700;
+  letter-spacing: 6rpx;
+}
+
+.login-sub {
+  margin-top: 10rpx;
+  color: #8a8274;
+  font-size: 24rpx;
+  letter-spacing: 3rpx;
+}
+
+.login-card {
+  padding: 40rpx 36rpx 36rpx;
+}
+
+.login-intro {
+  margin-bottom: 34rpx;
+}
+
+.login-intro-title {
+  display: block;
+  color: #28312d;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.login-intro-desc {
+  display: block;
+  margin-top: 10rpx;
+  color: #847d70;
+  font-size: 23rpx;
+  line-height: 1.7;
+}
+
+.field {
+  margin-bottom: 30rpx;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 14rpx;
+  color: #6d6558;
+  font-size: 24rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.field-input {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 26rpx;
+  border: 2rpx solid rgba(83, 67, 45, 0.12);
+  border-radius: 22rpx;
+  background: #fffdf8;
+  color: #252d29;
+  font-size: 28rpx;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+}
+
+.field-input--code {
+  flex: 1;
+  min-width: 0;
+}
+
+.code-btn {
+  flex-shrink: 0;
+  margin-left: 18rpx;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 12rpx;
+  color: #8c5a1e;
+  font-size: 23rpx;
+}
+
+.login-submit {
+  margin-top: 12rpx;
+}
+
+.login-terms {
+  display: flex;
+  align-items: center;
+  margin-top: 26rpx;
+}
+
+.checkbox {
+  display: flex;
+  width: 32rpx;
+  height: 32rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12rpx;
+  border: 2rpx solid rgba(83, 67, 45, 0.28);
+  border-radius: 8rpx;
+  background: #fffdf8;
+  color: #f8f2e5;
+}
+
+.checkbox--on {
+  border-color: #244942;
+  background: #244942;
+}
+
+.checkbox-mark {
+  font-size: 22rpx;
+  line-height: 1;
+}
+
+.login-terms-text {
+  color: #847d70;
+  font-size: 23rpx;
+}
+
+.login-offline {
+  margin-top: 24rpx;
+  height: 80rpx;
+  font-size: 26rpx;
+}
+
+.login-foot {
+  display: block;
+  margin-top: 40rpx;
+  color: #9a9184;
+  font-size: 22rpx;
+  text-align: center;
+}

@@ -1,0 +1,181 @@
+<view class="page-home">
+  <!-- 首屏：墨绿远山与一炷清香 -->
+  <view class="home-hero">
+    <view class="hero-glow"></view>
+    <view class="hero-ring"></view>
+
+    <view class="hero-art">
+      <view class="hero-smoke hs-a"></view>
+      <view class="hero-smoke hs-b"></view>
+      <view class="hero-stick hk1"></view>
+      <view class="hero-stick hk2"></view>
+      <view class="hero-stick hk3"></view>
+      <view class="hero-censer"></view>
+      <view class="hero-censer-rim"></view>
+      <view class="hero-censer-base"></view>
+    </view>
+
+    <view class="hero-content">
+      <text class="hero-kicker">云 上 香 · 电 子 祭 拜</text>
+      <text class="hero-title serif">一炷清香</text>
+      <text class="hero-title serif">寄一份思念与祈愿</text>
+      <text class="hero-desc">身在何处，皆可静心敬一份心意。</text>
+      <view class="hero-btn" bindtap="goDeities" hover-class="hero-btn--hover">
+        <text>开始祭拜</text>
+        <text class="hero-btn-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-pad">
+    <view class="demo-banner" wx:if="{{demoMode}}">
+      <view class="demo-dot"></view>
+      <text class="demo-text">演示模式 · 未连接后端，数据暂存本机</text>
+      <text class="demo-action" bindtap="onBannerRetry">重试连接</text>
+    </view>
+
+    <!-- 加载态 -->
+    <view class="home-skeleton" wx:if="{{loadState === 'loading'}}">
+      <view class="skeleton sk-summary"></view>
+      <view class="skeleton sk-title"></view>
+      <view class="sk-row">
+        <view class="skeleton sk-card"></view>
+        <view class="skeleton sk-card"></view>
+      </view>
+      <view class="skeleton sk-wish"></view>
+    </view>
+
+    <!-- 错误态 -->
+    <view class="card state-box home-error" wx:elif="{{loadState === 'error'}}">
+      <view class="state-seal">缓</view>
+      <text class="state-title">未能连上香火簿</text>
+      <text class="state-desc">{{errorMessage}}</text>
+      <button class="btn btn--primary btn--sm state-btn" hover-class="btn-hover" bindtap="onRetry">重新加载</button>
+    </view>
+
+    <block wx:else>
+      <!-- 我的香火 -->
+      <view class="incense-card card fade-up">
+        <view class="incense-head">
+          <view>
+            <text class="eyebrow">MY OFFERINGS</text>
+            <text class="incense-title serif">我的香火</text>
+          </view>
+          <view class="incense-more" bindtap="goRecords" hover-class="tap-hover">
+            <text>全部记录</text>
+            <text class="incense-more-arrow">→</text>
+          </view>
+        </view>
+        <view class="incense-stats">
+          <view class="stat-cell">
+            <view class="stat-num-row">
+              <text class="stat-num serif">{{stats.offeringCount}}</text>
+              <text class="stat-unit">次</text>
+            </view>
+            <text class="stat-label">累计敬香</text>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-cell">
+            <view class="stat-num-row">
+              <text class="stat-num serif">{{stats.wishCount}}</text>
+              <text class="stat-unit">条</text>
+            </view>
+            <text class="stat-label">祈愿留言</text>
+          </view>
+          <view class="stat-seal serif">敬</view>
+        </view>
+      </view>
+
+      <!-- 常用祭拜对象 -->
+      <view class="section-head">
+        <view>
+          <text class="eyebrow">OBJECTS</text>
+          <text class="section-title serif">常用祭拜对象</text>
+        </view>
+        <text class="section-link" bindtap="goDeities">全部对象 →</text>
+      </view>
+
+      <scroll-view class="preset-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
+        <view class="preset-row">
+          <view
+            class="preset-card"
+            wx:for="{{presets}}"
+            wx:key="id"
+            data-index="{{index}}"
+            bindtap="onPresetTap"
+            hover-class="tap-hover"
+          >
+            <view class="preset-art-wrap">
+              <image class="preset-art" src="/assets/roles/{{item.slug}}.jpg" mode="aspectFill" />
+              <text class="preset-cat">{{item.category}}</text>
+              <view class="emblem emblem--sm emblem--{{item.theme}} preset-seal">{{item.emblem}}</view>
+            </view>
+            <text class="preset-name serif">{{item.name}}</text>
+            <text class="preset-title">{{item.title}}</text>
+            <view class="preset-bless-wrap">
+              <text class="preset-bless">{{item.blessing}}</text>
+            </view>
+            <view class="preset-go">
+              <text>敬一炷香</text>
+              <text class="preset-go-arrow">→</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- 近日心愿 -->
+      <view class="section-head">
+        <view>
+          <text class="eyebrow">A WISH</text>
+          <text class="section-title serif">近日心愿</text>
+        </view>
+        <text class="section-link" bindtap="goRecords">心愿记录 →</text>
+      </view>
+
+      <view class="wish-card card" wx:if="{{latestWish}}" bindtap="goRecords" hover-class="tap-hover">
+        <text class="wish-quote-mark serif">“</text>
+        <text class="wish-content serif">{{latestWish.content}}</text>
+        <view class="wish-meta">
+          <view class="emblem emblem--sm emblem--{{latestWish.theme}}">{{latestWish.emblem}}</view>
+          <view class="wish-meta-text">
+            <text class="wish-meta-name">{{latestWish.deityName}}</text>
+            <text class="wish-meta-time">{{latestWish.timeText}} · 敬上</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="wish-empty card" wx:else bindtap="goDeities" hover-class="tap-hover">
+        <view class="wish-empty-left">
+          <text class="wish-empty-title serif">还没有写下心愿</text>
+          <text class="wish-empty-desc">敬一炷清香，把想说的话轻轻写下。</text>
+        </view>
+        <view class="wish-empty-cta">
+          <text>去敬香</text>
+          <text class="wish-empty-arrow">→</text>
+        </view>
+      </view>
+
+      <!-- 流程说明 -->
+      <view class="flow-card card">
+        <text class="eyebrow">THREE STEPS</text>
+        <text class="flow-title serif">一炷清香，三步寄心</text>
+        <view class="flow-list">
+          <view
+            class="flow-item {{index > 0 ? 'flow-item--line' : ''}}"
+            wx:for="{{steps}}"
+            wx:key="key"
+          >
+            <view class="flow-mark serif">{{item.mark}}</view>
+            <text class="flow-item-title">{{item.title}}</text>
+            <text class="flow-item-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="home-footer">
+    <view class="home-footer-line"></view>
+    <text class="home-footer-text">线上祭拜是文化表达与情感寄托 · 请理性看待</text>
+  </view>
+</view>

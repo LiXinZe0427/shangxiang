@@ -1,0 +1,751 @@
+<!-- 动态香炉组件：以炉口中心为坐标原点，香 / 烟 / 炉内灰 / 供桌灰全部随香灰数与燃烧状态变化 -->
+<template name="censer-rig">
+  <view class="censer-rig {{compact ? 'censer-rig--compact' : ''}}">
+    <!-- 炉烟：仅燃烧中升起 -->
+    <view class="smoke-group" wx:if="{{censerStatus === 'burning'}}">
+      <view class="smoke smoke-1"></view>
+      <view class="smoke smoke-2"></view>
+      <view class="smoke smoke-3"></view>
+    </view>
+
+    <!-- 供桌香灰：10 次起从炉底向两侧铺开 -->
+    <view class="ash-table {{ashCleanAnim ? 'ash--cleaning' : ''}}" wx:if="{{ash.tableLevel > 0}}">
+      <view class="ash-table-mound ash-table-mound--main" style="width: {{ash.tableMoundWidth}}%; height: {{ash.tableMoundHeightPct}}%; opacity: {{ash.tableOpacity}};"></view>
+      <view class="ash-table-mound ash-table-mound--left" style="width: {{ash.tableMoundWidthSide}}%; height: {{ash.tableMoundHeightSide}}%; opacity: {{ash.tableOpacity}};"></view>
+      <view class="ash-table-mound ash-table-mound--right" style="width: {{ash.tableMoundWidthSide2}}%; height: {{ash.tableMoundHeightSide2}}%; opacity: {{ash.tableOpacity}};"></view>
+      <view class="ash-speck ash-speck--1" style="opacity: {{ash.speckOpacity}};"></view>
+      <view class="ash-speck ash-speck--2" style="opacity: {{ash.speckOpacity}};"></view>
+      <view class="ash-speck ash-speck--3" style="opacity: {{ash.speckOpacity}};"></view>
+    </view>
+
+    <!-- 香炉：耳、足、炉身（表面随供桌灰增多而覆灰）、炉沿 -->
+    <view class="censer {{censerPolish ? 'censer--polished' : ''}}">
+      <view class="censer-ear ear-left"></view>
+      <view class="censer-ear ear-right"></view>
+      <view class="censer-foot foot-left"></view>
+      <view class="censer-foot foot-center"></view>
+      <view class="censer-foot foot-right"></view>
+      <view class="censer-body">
+        <view class="censer-band"></view>
+        <view class="censer-dust" style="opacity: {{ash.tableOpacity}};"></view>
+        <text class="censer-glyph serif">香</text>
+      </view>
+      <view class="censer-rim"></view>
+    </view>
+
+    <!-- 炉内香灰：1 次起在炉口堆积，随次数升高 -->
+    <view class="censer-ash {{ashCleanAnim ? 'ash--cleaning' : ''}}" wx:if="{{ash.censerMoundWidth > 0}}">
+      <view class="censer-ash-mound" style="width: {{ash.censerMoundWidth}}%; height: {{ash.censerMoundHeightPct}}%;"></view>
+      <view class="censer-ash-glow" wx:if="{{censerStatus === 'burning'}}"></view>
+    </view>
+
+    <!-- 三支清香：点香后悬于炉口，上香后插入炉灰，香灰层随燃烧增长、香体同步缩短 -->
+    <view class="incense-group" wx:if="{{censerStatus === 'burning' || phase === 'lit'}}">
+      <view class="stick stick-left">
+        <view class="stick-ash" style="height: {{stickAshPercent}}%;"></view>
+        <view class="stick-body" style="height: {{stickRemainPercent}}%;"><view class="ember"></view></view>
+      </view>
+      <view class="stick stick-center">
+        <view class="stick-ash" style="height: {{stickAshPercent}}%;"></view>
+        <view class="stick-body" style="height: {{stickRemainPercent}}%;"><view class="ember"></view></view>
+      </view>
+      <view class="stick stick-right">
+        <view class="stick-ash" style="height: {{stickAshPercent}}%;"></view>
+        <view class="stick-body" style="height: {{stickRemainPercent}}%;"><view class="ember"></view></view>
+      </view>
+    </view>
+
+    <!-- 清理香灰时的清扫光弧 -->
+    <view class="clean-sweep" wx:if="{{ashCleanAnim}}"></view>
+  </view>
+</template>
+
+<!-- 非法入口 -->
+<view class="page-altar" wx:if="{{!valid}}">
+  <view class="altar-invalid">
+    <view class="state-seal altar-state-seal">念</view>
+    <text class="altar-invalid-title serif">未找到要祭拜的对象</text>
+    <text class="altar-invalid-desc">请返回对象列表，重新选择一位所敬所念，再诚心敬香。</text>
+    <button class="btn btn--gold altar-invalid-btn" hover-class="btn-hover" bindtap="onGoBack">返回对象列表</button>
+  </view>
+</view>
+
+<!-- 香炉主场景 -->
+<view class="page-altar-altar" wx:elif="{{ready}}">
+  <view class="altar-scene scene--{{target.theme}} {{target.slug === 'guanyin' ? 'scene--guanyin' : ''}} {{sceneClass}}">
+    <!-- 3D 视差：随手指倾斜产生纵深（背景层 / 角色层 / 香炉层） -->
+    <view
+      class="scene-3d"
+      style="transform: rotateX({{sceneRx}}deg) rotateY({{sceneRy}}deg);"
+      bindtouchstart="onSceneTouchStart"
+      bindtouchmove="onSceneTouchMove"
+      bindtouchend="onSceneTouchEnd"
+      bindtouchcancel="onSceneTouchEnd"
+    >
+      <view class="scene-layer scene-layer--back">
+        <view class="scene-glow"></view>
+        <view class="scene-frame">
+          <view class="frame-corner frame-corner--tl"></view>
+          <view class="frame-corner frame-corner--tr"></view>
+          <view class="frame-corner frame-corner--bl"></view>
+          <view class="frame-corner frame-corner--br"></view>
+        </view>
+      </view>
+
+      <view class="scene-layer scene-layer--head">
+        <view class="scene-head">
+          <text class="scene-eyebrow">诚 心 敬 香</text>
+
+          <!-- 观音菩萨：3D 场景大图（观音+供桌，暖金背景）作为视觉主体，动态香炉叠在空桌面中央 -->
+          <view class="role-hero role-hero--portrait" wx:if="{{target.type === 'preset' && target.slug === 'guanyin'}}">
+            <image class="role-portrait" src="/assets/roles/guanyin-scene.webp" mode="widthFix" />
+            <!-- 炉口中心锚定在画面 74% 高度、水平居中，与供桌对齐 -->
+            <view class="burn-overlay">
+              <template
+                is="censer-rig"
+                data="{{compact: true, ash: ash, ashCleanAnim: ashCleanAnim, censerPolish: censerPolish, censerStatus: censerStatus, phase: phase, stickAshPercent: stickAshPercent, stickRemainPercent: stickRemainPercent}}"
+              />
+            </view>
+          </view>
+          <view class="role-portrait-caption" wx:if="{{target.type === 'preset' && target.slug === 'guanyin'}}">
+            <text class="altar-name serif">{{target.name}}</text>
+            <text class="altar-title">{{target.title}}</text>
+          </view>
+
+          <!-- 其余预设角色：专属插画 + 徽记 + 名称 / 称号 -->
+          <view class="role-hero" wx:elif="{{target.type === 'preset' && target.slug}}">
+            <image class="role-art" src="/assets/roles/{{target.slug}}.jpg" mode="aspectFill" />
+            <view class="role-art-shade"></view>
+            <view class="emblem emblem--sm emblem--{{target.theme}} role-art-seal">{{target.emblem}}</view>
+            <view class="role-art-caption">
+              <text class="altar-name serif">{{target.name}}</text>
+              <text class="altar-title">{{target.title}}</text>
+            </view>
+          </view>
+
+          <!-- 自定义纪念对象或插画尚未加载时的庄重徽记 -->
+          <view class="role-hero role-hero--fallback" wx:else>
+            <view class="role-fallback-aura"></view>
+            <view class="emblem emblem--{{target.theme}} role-fallback-emblem">{{target.emblem}}</view>
+            <view class="role-art-caption role-art-caption--fallback">
+              <text class="altar-name serif">{{target.name}}</text>
+              <text class="altar-title">{{target.title}}</text>
+            </view>
+          </view>
+
+          <!-- 香灰状态条与清理入口（所有对象通用，任意次数均可清理，满 50 次锁定上香） -->
+          <view class="ash-status {{ash.needClean ? 'ash-status--full' : ''}}">
+            <view class="ash-status-info">
+              <text class="ash-status-label">{{ash.needClean ? '香灰已满 · 请先清理' : '香炉香灰'}}</text>
+              <text class="ash-status-count">{{ash.count}}/{{ash.max}}</text>
+            </view>
+            <view class="ash-progress"><view class="ash-progress-fill" style="width: {{ash.progressPercent}}%;"></view></view>
+            <view class="ash-status-foot">
+              <text class="ash-status-hint">{{ash.stageText}}</text>
+              <button
+                class="ash-clean-btn {{ash.needClean ? 'ash-clean-btn--urgent' : ''}} {{ashCleaning ? 'ash-clean-btn--busy' : ''}}"
+                hover-class="tap-hover"
+                bindtap="onCleanAsh"
+                disabled="{{ashCleaning || ash.count === 0}}"
+              >{{ashCleaning ? '清理中…' : (ash.needClean ? '清理香灰，恢复上香' : '清理香灰')}}</button>
+            </view>
+          </view>
+
+          <text class="role-desc" wx:if="{{target.description}}">{{target.description}}</text>
+          <view class="altar-bless-wrap">
+            <view class="altar-bless-line"></view>
+            <text class="altar-blessing serif">{{target.blessing}}</text>
+            <view class="altar-bless-line"></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 非观音角色：统一动态香炉舞台层 -->
+      <view class="scene-layer scene-layer--stage" wx:if="{{target.slug !== 'guanyin'}}">
+        <view class="altar-stage">
+          <template
+            is="censer-rig"
+            data="{{compact: false, ash: ash, ashCleanAnim: ashCleanAnim, censerPolish: censerPolish, censerStatus: censerStatus, phase: phase, stickAshPercent: stickAshPercent, stickRemainPercent: stickRemainPercent}}"
+          />
+          <view class="stage-shadow"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 角色专属粒子与环境光效（Canvas 2D） -->
+    <canvas class="fx-canvas {{wishModalOpen ? 'fx-canvas--hidden' : ''}}" type="2d" id="fx-canvas"></canvas>
+
+    <!-- 香炉左右两侧入口：左木鱼 / 右签筒，点击或左右滑动切换下方互动面板 -->
+    <view class="side-dock">
+      <view
+        class="side-entry side-entry--left {{activeTab === 'woodfish' ? 'side-entry--on' : ''}}"
+        bindtap="onSwitchTab"
+        data-tab="woodfish"
+        hover-class="tap-hover"
+      >
+        <view class="side-entry-icon side-entry-icon--fish">
+          <view class="mini-fish"><view class="mini-fish-eye"></view></view>
+        </view>
+        <text class="side-entry-label">木鱼</text>
+        <text class="side-entry-state">{{woodfishActive ? woodfishShownMultiplier + '×' : (censerStatus === 'burning' ? '可敲' : '待燃')}}</text>
+      </view>
+      <view
+        class="side-entry side-entry--right {{activeTab === 'fortune' ? 'side-entry--on' : ''}}"
+        bindtap="onSwitchTab"
+        data-tab="fortune"
+        hover-class="tap-hover"
+      >
+        <view class="side-entry-icon side-entry-icon--tube">
+          <view class="mini-tube">
+            <view class="mini-tube-stick"></view>
+            <view class="mini-tube-stick"></view>
+            <view class="mini-tube-stick"></view>
+          </view>
+        </view>
+        <text class="side-entry-label">求签</text>
+        <text class="side-entry-state">{{fortuneState === 'available' ? '可抽' : (fortuneState === 'unclaimed' ? '待领' : (fortuneState === 'claimed' ? '已领' : '未启'))}}</text>
+      </view>
+    </view>
+
+    <view class="scene-caption">
+      <view class="caption-dot"></view>
+      <text>{{sceneCaption}}</text>
+    </view>
+  </view>
+
+  <!-- 操作面板 -->
+  <view class="altar-panel">
+    <!-- 香炉状态加载中 -->
+    <view class="panel-block panel-block--center" wx:if="{{censerStatus === 'loading'}}">
+      <view class="spinner panel-spinner"></view>
+      <text class="panel-title serif panel-title--sm">正在查看香炉状态</text>
+      <text class="panel-desc">请稍候，马上就好。</text>
+    </view>
+
+    <!-- 香炉状态加载失败 -->
+    <view class="panel-block panel-block--center" wx:elif="{{censerStatus === 'error'}}">
+      <view class="state-seal panel-state-seal">炉</view>
+      <text class="panel-title serif panel-title--sm">香炉状态暂未取到</text>
+      <text class="panel-desc">{{censerError}}</text>
+      <button class="btn btn--primary altar-main-btn" hover-class="btn-hover" bindtap="onRetryCenser">重新加载</button>
+    </view>
+
+    <!-- 上一炷香仍在燃烧：必须等香完全燃尽并恢复可用后，才可进行下一次上香 -->
+    <view class="panel-block" wx:elif="{{phase === 'idle' && censerStatus === 'burning'}}">
+      <text class="panel-eyebrow">香 炉 燃 烧 中</text>
+      <text class="panel-title serif">一炷清香未尽，请静候</text>
+      <text class="panel-desc">每尊香炉一次只能燃一炷香。上一炷香<text wx:if="{{censer.currentOfferingName}}">「{{censer.currentOfferingName}}」</text>尚在炉中燃烧，待香完全燃尽、香炉恢复可用后，才能进行下一次上香。</text>
+
+      <view class="burn-card burn-card--panel">
+        <view class="burn-target" wx:if="{{censer.currentOfferingName}}">
+          <view class="emblem emblem--sm emblem--{{censer.currentOfferingTheme}}">{{censer.currentOfferingEmblem}}</view>
+          <view class="burn-target-copy">
+            <text class="burn-target-name">{{censer.currentOfferingName}}</text>
+            <text class="burn-target-sub">炉中清香 · 正在燃烧</text>
+          </view>
+          <text class="burn-target-percent">{{burnPercentText}}%</text>
+        </view>
+        <view class="burn-card-head">
+          <view class="burn-label-wrap">
+            <view class="burn-pulse"></view>
+            <text class="burn-label">剩余时间</text>
+          </view>
+          <text class="burn-time">{{burnRemainingText}}</text>
+        </view>
+        <view class="burn-bar">
+          <view class="burn-bar-fill" style="width: {{burnPercent}}%;"></view>
+        </view>
+        <view class="burn-card-foot">
+          <text>已燃 {{burnPercentText}}%</text>
+          <text>一炷香约 {{burnDurationText}}</text>
+        </view>
+      </view>
+
+      <view class="done-links">
+        <view class="done-link" bindtap="onGoRecords" hover-class="tap-hover">查看祭拜记录</view>
+        <view class="done-link-sep"></view>
+        <view class="done-link" bindtap="onGoHome" hover-class="tap-hover">返回首页</view>
+      </view>
+    </view>
+
+    <!-- 第一步：先弹窗写祈愿，再点香 -->
+    <view class="panel-block" wx:elif="{{phase === 'idle'}}">
+      <text class="panel-eyebrow">祈 愿 · 点 香</text>
+      <text class="panel-title serif">{{ash.needClean ? '香灰已满，请先清理' : '先写祈愿，再点清香'}}</text>
+      <text class="panel-desc" wx:if="{{ash.needClean}}">香炉香灰已积满 50 次，需要先清理香灰，才能写下祈愿并点香。</text>
+      <text class="panel-desc" wx:elif="{{!wishConfirmed}}">静心片刻，先写下心中所念（最多 200 字），再点燃三支清香。</text>
+      <text class="panel-desc" wx:else>心愿已记下，轻点下方按钮点燃三支清香，再敬奉入炉。</text>
+
+      <view class="ash-lock-card" wx:if="{{ash.needClean}}">
+        <view class="ash-lock-copy">
+          <text class="ash-lock-title">香灰 {{ash.count}}/{{ash.max}}</text>
+          <text class="ash-lock-desc">清理后可继续上香，平时也能随时清理</text>
+        </view>
+        <button
+          class="ash-clean-btn ash-clean-btn--urgent"
+          hover-class="tap-hover"
+          bindtap="onCleanAsh"
+          disabled="{{ashCleaning}}"
+        >{{ashCleaning ? '清理中…' : '清理香灰'}}</button>
+      </view>
+
+      <block wx:else>
+        <view class="wish-preview" wx:if="{{wishConfirmed}}">
+          <view class="wish-preview-head">
+            <text class="wish-preview-label">本次祈愿</text>
+            <text class="wish-preview-edit" bindtap="onOpenWishModal" hover-class="tap-hover">修改</text>
+          </view>
+          <text class="wish-preview-text serif" wx:if="{{wishDraft}}">{{wishDraft}}</text>
+          <text class="wish-preview-text wish-preview-text--empty" wx:else>暂不留言，诚心自达</text>
+        </view>
+        <button
+          wx:if="{{!wishConfirmed}}"
+          class="btn btn--gold altar-main-btn"
+          hover-class="btn-hover"
+          bindtap="onOpenWishModal"
+        >写祈愿，去点香</button>
+        <button
+          wx:else
+          class="btn btn--gold altar-main-btn"
+          hover-class="btn-hover"
+          bindtap="onPointIncense"
+        >
+          <view class="flame-icon"></view>
+          <text>点香</text>
+        </button>
+      </block>
+    </view>
+
+    <!-- 第二步：上香（祈愿随本次上香一并保存） -->
+    <view class="panel-block" wx:elif="{{phase === 'lit'}}">
+      <text class="panel-eyebrow">上 香</text>
+      <text class="panel-title serif">双手敬奉，清香入炉</text>
+      <text class="panel-desc">香已点燃。轻点下方按钮，将清香与心愿一并敬奉于炉中。</text>
+      <view class="wish-preview wish-preview--compact" wx:if="{{wishDraft}}">
+        <text class="wish-preview-label">随香寄出</text>
+        <text class="wish-preview-text serif">{{wishDraft}}</text>
+      </view>
+      <text class="inline-error panel-error" wx:if="{{errorMessage}}">{{errorMessage}}</text>
+      <button
+        class="btn btn--gold altar-main-btn {{busy ? 'btn--disabled' : ''}}"
+        hover-class="btn-hover"
+        bindtap="onOfferIncense"
+        disabled="{{busy}}"
+      >
+        <view class="incense-icon">
+          <view class="incense-icon-stick"></view>
+          <view class="incense-icon-stick"></view>
+          <view class="incense-icon-stick"></view>
+        </view>
+        <text>{{busy ? busyLabel : '上香'}}</text>
+      </button>
+    </view>
+
+    <!-- 完成：香炉仍燃烧时禁用再敬，待燃尽并自动恢复空闲后回到第一步 -->
+    <view class="panel-block panel-block--done" wx:elif="{{phase === 'done'}}">
+      <view class="done-check">
+        <text class="done-check-mark">✓</text>
+      </view>
+      <text class="panel-title serif">{{wishSaved ? '清香已敬，心愿已寄' : '清香已敬，诚心已达'}}</text>
+      <text class="panel-desc">{{wishSaved ? '愿心中所念，皆有回响。' : '这一炷香已记入祭拜记录，未曾留下文字也没关系。'}}</text>
+
+      <view class="done-wish" wx:if="{{wishSaved}}">
+        <text class="done-wish-mark serif">“</text>
+        <text class="done-wish-text serif">{{wishContent}}</text>
+        <text class="done-wish-meta">{{target.name}} · {{offeredAtText}} 敬上</text>
+      </view>
+      <text class="done-meta" wx:else>{{target.name}} · {{offeredAtText}} · 清香三炷</text>
+
+      <view class="burn-card" wx:if="{{censerStatus === 'burning'}}">
+        <view class="burn-card-head">
+          <view class="burn-label-wrap">
+            <view class="burn-pulse"></view>
+            <text class="burn-label">香炉燃烧中</text>
+          </view>
+          <text class="burn-time">{{burnRemainingText}}</text>
+        </view>
+        <view class="burn-bar">
+          <view class="burn-bar-fill" style="width: {{burnPercent}}%;"></view>
+        </view>
+        <view class="burn-card-foot">
+          <text>已燃 {{burnPercentText}}%</text>
+          <text>燃尽后香炉自动恢复可用</text>
+        </view>
+      </view>
+
+      <button
+        wx:if="{{censerStatus === 'idle'}}"
+        class="btn btn--gold altar-main-btn"
+        hover-class="btn-hover"
+        bindtap="onRestart"
+      >再敬一炷香</button>
+      <button wx:else class="btn btn--gold altar-main-btn btn--disabled" disabled>香炉燃烧中 · 还需 {{burnRemainingText}}</button>
+      <text class="done-hint" wx:if="{{censerStatus === 'burning'}}">待这一炷香完全燃尽，香炉恢复可用后即可再次点香。</text>
+
+      <view class="done-links">
+        <view class="done-link" bindtap="onGoRecords" hover-class="tap-hover">查看祭拜记录</view>
+        <view class="done-link-sep"></view>
+        <view class="done-link" bindtap="onGoHome" hover-class="tap-hover">返回首页</view>
+      </view>
+    </view>
+
+    <block wx:if="{{phase !== 'done' && censerStatus !== 'loading' && censerStatus !== 'error'}}">
+      <view class="panel-tip" wx:if="{{phase !== 'idle' || censerStatus === 'idle'}}">
+        <view class="panel-tip-dot"></view>
+        <text wx:if="{{demoMode}}">演示模式 · 本次记录暂存在本机，连接后端后写入 MySQL</text>
+        <text wx:else>一炉一炷香 · 每炷约 {{burnDurationText}}，燃尽后自动恢复可用</text>
+      </view>
+    </block>
+
+  </view>
+
+  <!-- ========== 左右滑动互动面板：左木鱼 / 右求签（可点击两侧入口或左右滑动切换） ========== -->
+  <view class="side-panel">
+    <view class="side-tabs">
+      <view
+        class="side-tab {{activeTab === 'woodfish' ? 'side-tab--on' : ''}}"
+        bindtap="onSwitchTab"
+        data-tab="woodfish"
+        hover-class="tap-hover"
+      >
+        <text class="side-tab-name">静心木鱼</text>
+        <text class="side-tab-state">{{woodfishActive ? '加速中 ' + woodfishShownMultiplier + '×' : (censerStatus === 'burning' ? '可敲击' : '待燃香')}}</text>
+      </view>
+      <view class="side-tab-sep"></view>
+      <view
+        class="side-tab {{activeTab === 'fortune' ? 'side-tab--on' : ''}}"
+        bindtap="onSwitchTab"
+        data-tab="fortune"
+        hover-class="tap-hover"
+      >
+        <text class="side-tab-name">今日求签</text>
+        <text class="side-tab-state">{{fortuneState === 'available' ? '可抽签' : (fortuneState === 'unclaimed' ? '待领取' : (fortuneState === 'claimed' ? '已领取' : '未开启'))}}</text>
+      </view>
+    </view>
+
+    <swiper
+      class="side-swiper"
+      style="height: {{sideHeight}}rpx;"
+      current="{{activeTab === 'fortune' ? 1 : 0}}"
+      bindchange="onSideSwiperChange"
+      duration="320"
+      circular="{{false}}"
+    >
+      <swiper-item class="side-slide">
+        <scroll-view class="side-scroll" scroll-y>
+          <view class="side-content">
+    <!-- ========== 静心木鱼：仅香炉燃烧中可敲 ========== -->
+    <view class="woodfish-console {{woodfishActive ? 'woodfish-console--active' : 'woodfish-console--idle'}}" wx:if="{{censerStatus === 'burning'}}">
+      <view class="woodfish-head">
+        <view class="woodfish-head-copy">
+          <text class="woodfish-eyebrow">静 心 木 鱼</text>
+          <text class="woodfish-title serif">轻敲木鱼，为清香增速</text>
+        </view>
+        <view class="woodfish-mult {{woodfishActive ? 'woodfish-mult--active' : 'woodfish-mult--idle'}}">
+          <text class="woodfish-mult-num serif">{{woodfishShownMultiplier}}×</text>
+          <text class="woodfish-mult-label">{{woodfishActive ? '当前倍率' : '已回落 1×'}}</text>
+        </view>
+      </view>
+
+      <view class="woodfish-stage">
+        <view
+          class="woodfish-art {{knockAnim ? 'woodfish-art--hit' : ''}}"
+          bindtap="onWoodfishTap"
+          data-count="1"
+          hover-class="woodfish-art--hover"
+        >
+          <view class="fish-glow"></view>
+          <view class="fish-body">
+            <view class="fish-eye fish-eye--l"></view>
+            <view class="fish-eye fish-eye--r"></view>
+            <view class="fish-mouth"></view>
+            <view class="fish-groove"></view>
+            <view class="fish-mark serif">静</view>
+          </view>
+          <view class="fish-base"></view>
+          <view class="fish-mallet">
+            <view class="mallet-head"></view>
+            <view class="mallet-handle"></view>
+          </view>
+          <view class="fish-ring fish-ring--one"></view>
+          <view class="fish-ring fish-ring--two"></view>
+        </view>
+
+        <view class="woodfish-info">
+          <view class="woodfish-count-row">
+            <text class="woodfish-count serif">{{woodfishShownTaps}}</text>
+            <text class="woodfish-count-total">/ {{censer.woodfishMaxTaps}} 次</text>
+          </view>
+          <text class="woodfish-rule">持续敲击时每 10 次 +0.5×，停手 1 秒立即回落 1×</text>
+          <text class="woodfish-next" wx:if="{{woodfishActive && woodfishShownTaps < censer.woodfishMaxTaps}}">再敲 {{woodfishTapsToNextShown}} 次升至 {{woodfishNextMultiplier}}×</text>
+          <text class="woodfish-next woodfish-next--done" wx:elif="{{woodfishActive}}">功德圆满 · 已达最高 3.0×</text>
+          <text class="woodfish-next woodfish-next--idle" wx:else>连击已归零 · 继续敲可重新增速</text>
+        </view>
+      </view>
+
+      <view class="woodfish-steps">
+        <view class="wf-step {{woodfishActive && woodfishShownTaps >= 10 ? 'wf-step--on' : ''}}">
+          <text class="wf-step-taps">10 次</text>
+          <text class="wf-step-mult">1.5×</text>
+        </view>
+        <view class="wf-step {{woodfishActive && woodfishShownTaps >= 20 ? 'wf-step--on' : ''}}">
+          <text class="wf-step-taps">20 次</text>
+          <text class="wf-step-mult">2.0×</text>
+        </view>
+        <view class="wf-step {{woodfishActive && woodfishShownTaps >= 30 ? 'wf-step--on' : ''}}">
+          <text class="wf-step-taps">30 次</text>
+          <text class="wf-step-mult">2.5×</text>
+        </view>
+        <view class="wf-step {{woodfishActive && woodfishShownTaps >= 40 ? 'wf-step--on' : ''}}">
+          <text class="wf-step-taps">40 次</text>
+          <text class="wf-step-mult">3.0×</text>
+        </view>
+      </view>
+
+      <view class="woodfish-actions">
+        <button
+          class="woodfish-btn woodfish-btn--primary {{woodfishShownTaps >= censer.woodfishMaxTaps ? 'btn--disabled' : ''}}"
+          hover-class="btn-hover"
+          bindtap="onWoodfishTap"
+          data-count="1"
+          disabled="{{woodfishShownTaps >= censer.woodfishMaxTaps}}"
+        >
+          <text>敲一下</text>
+          <text class="woodfish-btn-sub">功德 +1</text>
+        </button>
+        <button
+          class="woodfish-btn woodfish-btn--soft {{woodfishShownTaps >= censer.woodfishMaxTaps ? 'btn--disabled' : ''}}"
+          hover-class="btn-hover"
+          bindtap="onWoodfishTap"
+          data-count="10"
+          disabled="{{woodfishShownTaps >= censer.woodfishMaxTaps}}"
+        >
+          <text>虔心十连</text>
+          <text class="woodfish-btn-sub">+10</text>
+        </button>
+      </view>
+      <text class="woodfish-tip">{{knocking ? '木鱼声正在送达…' : (woodfishActive ? '持续敲击时按当前倍率扣减剩余工作量；停手 1 秒立即回落 1×，不累积永久加速' : '倍率已回落 1×；再次连续敲击即可重新增速')}}</text>
+      <text class="woodfish-error" wx:if="{{woodfishError}}">{{woodfishError}}</text>
+    </view>
+
+          <!-- 未燃烧时的占位：木鱼只在燃烧中可用 -->
+          <view class="side-empty" wx:else>
+            <view class="side-empty-icon">
+              <view class="mini-fish mini-fish--lg"><view class="mini-fish-eye"></view></view>
+            </view>
+            <text class="side-empty-title serif">木鱼待清香入炉</text>
+            <text class="side-empty-desc">上香后香炉进入燃烧中，即可在左侧入口或本面板敲击木鱼为清香增速。</text>
+          </view>
+          </view>
+        </scroll-view>
+      </swiper-item>
+
+      <swiper-item class="side-slide">
+        <scroll-view class="side-scroll" scroll-y>
+          <view class="side-content">
+  <!-- ========== 今日幸运签：仅预设祈福角色；香燃尽后开放，先选方向再抽签 ========== -->
+  <view class="fortune-wrap" wx:if="{{target.type === 'preset'}}">
+    <view class="fortune-section" id="fortune-zone">
+      <view class="fortune-head">
+        <view>
+          <text class="eyebrow">DAILY FORTUNE</text>
+          <text class="fortune-title serif">今日幸运签</text>
+        </view>
+        <view class="fortune-date" wx:if="{{fortuneDate}}">
+          <text>{{fortuneDate}}</text>
+        </view>
+      </view>
+      <text class="fortune-sub">香燃尽后开启 · 先选求签方向 · 每日一次 · 北京时间 24:00 更新</text>
+
+      <!-- 香仍在燃烧：完全不显示求签入口 -->
+      <view class="fortune-card fortune-locked fortune-locked--burning" wx:if="{{fortuneState === 'burning_locked'}}">
+        <view class="fortune-lock-icon">
+          <view class="lock-arch"></view>
+          <view class="lock-body"><view class="lock-hole"></view></view>
+        </view>
+        <view class="fortune-locked-copy">
+          <text class="fortune-state-title serif">清香未尽，签筒未启</text>
+          <text class="fortune-state-desc">这一炷香燃尽后，求签入口才会开启。燃尽后可先选择姻缘、事业等方向，再抽取今日签文。</text>
+        </view>
+        <text class="fortune-state-chip fortune-state-chip--locked">待燃尽</text>
+      </view>
+
+      <!-- 加载中 -->
+      <view class="fortune-card fortune-card--center" wx:elif="{{fortuneState === 'loading'}}">
+        <view class="spinner fortune-spinner"></view>
+        <text class="fortune-loading-text">正在查看今日签运…</text>
+      </view>
+
+      <!-- 加载失败 -->
+      <view class="fortune-card fortune-card--center" wx:elif="{{fortuneState === 'error'}}">
+        <view class="state-seal fortune-state-seal">签</view>
+        <text class="fortune-state-title serif">签筒暂未打开</text>
+        <text class="fortune-state-desc">{{fortuneError || '请检查网络后再试'}}</text>
+        <button class="btn btn--primary btn--sm fortune-retry-btn" hover-class="btn-hover" bindtap="onRetryFortune">重新加载</button>
+      </view>
+
+      <!-- 今日尚无燃尽的香：锁定 -->
+      <view class="fortune-card fortune-locked" wx:elif="{{fortuneState === 'not_eligible'}}">
+        <view class="fortune-lock-icon">
+          <view class="lock-arch"></view>
+          <view class="lock-body"><view class="lock-hole"></view></view>
+        </view>
+        <view class="fortune-locked-copy">
+          <text class="fortune-state-title serif">先敬一炷香，再抽今日签</text>
+          <text class="fortune-state-desc">今日尚未为「{{target.name}}」敬香。待这一炷香完全燃尽后，这里才会开启求签入口；每个角色每日可抽一次。</text>
+        </view>
+        <text class="fortune-state-chip fortune-state-chip--locked">未解锁</text>
+      </view>
+
+      <!-- 已上香且今日未抽：可抽签 -->
+      <view class="fortune-draw-card" wx:elif="{{fortuneState === 'available'}}">
+        <view class="fortune-tube">
+          <view class="tube-stick tube-stick--1"></view>
+          <view class="tube-stick tube-stick--2"></view>
+          <view class="tube-stick tube-stick--3"></view>
+          <view class="tube-stick tube-stick--4"></view>
+          <view class="tube-lip"></view>
+          <view class="tube-body"><text class="tube-glyph serif">签</text></view>
+        </view>
+        <text class="fortune-ready-title serif">清香已燃尽，签筒已开启</text>
+        <text class="fortune-ready-desc">先选择本次求签方向，再静心默念所问之事，抽取今日属于你的幸运签。</text>
+
+        <view class="fortune-directions">
+          <view
+            class="fortune-direction {{fortuneDirection === item.code ? 'fortune-direction--active' : ''}}"
+            wx:for="{{fortuneDirections}}"
+            wx:key="code"
+            data-code="{{item.code}}"
+            bindtap="onSelectFortuneDirection"
+            hover-class="tap-hover"
+          >
+            <text class="fortune-direction-label">{{item.label}}</text>
+            <text class="fortune-direction-check" wx:if="{{fortuneDirection === item.code}}">✓</text>
+          </view>
+        </view>
+        <text class="fortune-direction-hint">{{fortuneDirection ? '本次方向：' + fortuneDirectionLabel : '请选择姻缘、事业等求签方向'}}</text>
+        <text class="fortune-error" wx:if="{{fortuneError}}">{{fortuneError}}</text>
+        <button
+          class="btn btn--gold fortune-action-btn {{fortuneBusy || !fortuneDirection ? 'btn--disabled' : ''}}"
+          hover-class="btn-hover"
+          bindtap="onDrawFortune"
+          disabled="{{fortuneBusy || !fortuneDirection}}"
+        >{{fortuneBusy ? fortuneBusyLabel : '诚心抽签'}}</button>
+        <text class="fortune-footnote">今日仅可抽取一次 · 抽中后请领取今日福签</text>
+      </view>
+
+      <!-- 已抽到签：待领取 / 已领取 -->
+      <view class="fortune-result {{fortuneState === 'claimed' ? 'fortune-result--claimed' : ''}}" wx:elif="{{fortuneState === 'unclaimed' || fortuneState === 'claimed'}}">
+        <view class="fortune-result-top">
+          <view class="fortune-level-badge">
+            <text class="fortune-level serif">{{fortune.slip.level}}</text>
+            <text class="fortune-level-title serif">{{fortune.slip.title}}</text>
+          </view>
+          <view class="fortune-claim-chip {{fortuneState === 'claimed' ? 'fortune-claim-chip--claimed' : ''}}">
+            <view class="fortune-chip-dot"></view>
+            <text>{{fortuneState === 'claimed' ? '已领取' : '待领取'}}</text>
+          </view>
+        </view>
+        <text class="fortune-deity-line">{{fortune.deityName}} · {{fortune.fortuneDate}} 签 · {{fortune.directionLabel ? fortune.directionLabel + ' · ' : ''}}{{fortune.drawnAtText}} 抽出</text>
+
+        <view class="fortune-poem">
+          <text class="fortune-poem-line serif" wx:for="{{fortune.slip.poem}}" wx:key="*this">{{item}}</text>
+        </view>
+
+        <view class="fortune-interp">
+          <view class="fortune-interp-head">
+            <view class="fortune-interp-dot"></view>
+            <text class="fortune-interp-label">解签</text>
+          </view>
+          <text class="fortune-interp-text">{{fortune.slip.interpretation}}</text>
+          <text class="fortune-advice-text">{{fortune.slip.advice}}</text>
+        </view>
+
+        <view class="fortune-lucky-row">
+          <view class="fortune-lucky-item">
+            <view class="lucky-color-dot" style="background: {{fortune.slip.luckyColorHex}};"></view>
+            <text class="lucky-value">{{fortune.slip.luckyColor}}</text>
+            <text class="lucky-label">幸运色</text>
+          </view>
+          <view class="fortune-lucky-item">
+            <text class="lucky-num serif">{{fortune.slip.luckyNumber}}</text>
+            <text class="lucky-label">幸运数字</text>
+          </view>
+          <view class="fortune-lucky-item">
+            <text class="lucky-dir serif">{{fortune.slip.luckyDirection}}</text>
+            <text class="lucky-label">幸运方位</text>
+          </view>
+        </view>
+
+        <text class="fortune-error" wx:if="{{fortuneError}}">{{fortuneError}}</text>
+
+        <button
+          wx:if="{{fortuneState === 'unclaimed'}}"
+          class="btn btn--primary fortune-action-btn {{fortuneBusy ? 'btn--disabled' : ''}}"
+          hover-class="btn-hover"
+          bindtap="onClaimFortune"
+          disabled="{{fortuneBusy}}"
+        >{{fortuneBusy ? fortuneBusyLabel : '领取今日福签'}}</button>
+        <view class="fortune-claimed-note" wx:else>
+          <view class="fortune-claimed-check">✓</view>
+          <view class="fortune-claimed-copy">
+            <text class="fortune-claimed-title">今日福签已领取</text>
+            <text class="fortune-claimed-desc">领取时间 {{fortune.claimedAtText}} · 明日 00:00 后可再次求签</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+          <!-- 自定义纪念对象不提供求签 -->
+          <view class="side-empty" wx:else>
+            <view class="state-seal side-empty-seal">念</view>
+            <text class="side-empty-title serif">纪念对象不设签筒</text>
+            <text class="side-empty-desc">今日幸运签只为预设祈福角色开启。为已故亲友敬香时，可在上方写下心中所念。</text>
+          </view>
+          </view>
+        </scroll-view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- ========== 祈愿弹窗：先写祈愿，再点香 ========== -->
+  <view class="wish-modal-mask" wx:if="{{wishModalOpen}}" bindtap="onCloseWishModal" catchtouchmove="onWishModalPrevent">
+    <view class="wish-modal" catchtap="onWishModalPrevent">
+      <view class="wish-modal-seal serif">愿</view>
+      <text class="wish-modal-eyebrow">诚 心 祈 愿</text>
+      <text class="wish-modal-title serif">写下心中所念</text>
+      <text class="wish-modal-desc">先写下此刻的祈愿或思念，再点燃清香敬奉于「{{target.name}}」。</text>
+      <view class="wish-input-wrap wish-modal-input-wrap">
+        <textarea
+          class="wish-input"
+          value="{{wishModalDraft}}"
+          bindinput="onWishModalInput"
+          placeholder="写下此刻的祈愿或思念…"
+          placeholder-class="wish-placeholder"
+          maxlength="200"
+          show-confirm-bar="{{false}}"
+          cursor-spacing="24"
+          focus="{{wishModalOpen}}"
+        />
+        <text class="wish-counter">{{wishModalLength}}/200</text>
+      </view>
+      <text class="inline-error wish-modal-error" wx:if="{{wishModalError}}">{{wishModalError}}</text>
+      <button
+        class="btn btn--gold wish-modal-submit"
+        hover-class="btn-hover"
+        bindtap="onConfirmWishModal"
+        disabled="{{!wishModalLength}}"
+      >存下心愿，去点香</button>
+      <view class="wish-modal-foot">
+        <text class="wish-modal-skip" bindtap="onSkipWishModal" hover-class="tap-hover">暂不留言，直接点香</text>
+        <text class="wish-modal-close" bindtap="onCloseWishModal" hover-class="tap-hover">取消</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 初始化占位 -->
+<view class="page-altar page-altar--loading" wx:else>
+  <view class="spinner altar-loading-spinner"></view>
+</view>

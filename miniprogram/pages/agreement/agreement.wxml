@@ -1,0 +1,12 @@
+<view class="agreement-page">
+  <view class="agreement-head">
+    <text class="agreement-title serif">{{title}}</text>
+    <text class="agreement-date">{{updatedAt}}</text>
+  </view>
+
+  <view class="card agreement-card">
+    <view class="agreement-block {{item.heading ? 'agreement-block--heading' : ''}}" wx:for="{{sections}}" wx:key="index">
+      <text class="agreement-text">{{item.text}}</text>
+    </view>
+  </view>
+</view>

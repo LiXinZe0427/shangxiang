@@ -1,0 +1,9 @@
+{
+  "name": "shangxiang-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "香云柱电子上香小程序",
+  "dependencies": {
+    "@tencent-ai/workbuddy-analytics": "latest"
+  }
+}

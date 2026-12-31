@@ -1,0 +1,48 @@
+<view class="login-page">
+  <view class="login-hero">
+    <text class="login-mark serif">炷</text>
+    <text class="login-title serif">香云柱</text>
+    <text class="login-sub">一炷清香，静心祈愿</text>
+  </view>
+
+  <view class="card login-card">
+    <view class="login-intro">
+      <text class="login-intro-title">使用微信一键登录</text>
+      <text class="login-intro-desc">首次登录会自动创建账号，用于保存你的上香记录、香炉与祈愿内容</text>
+    </view>
+
+    <view class="field">
+      <text class="field-label">昵称（选填）</text>
+      <input
+        class="field-input"
+        maxlength="20"
+        placeholder="给自己取个称呼，例如「信士」"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+      />
+    </view>
+
+    <text class="field-error" wx:if="{{errorMessage}}">{{errorMessage}}</text>
+
+    <button
+      class="btn btn--primary login-submit {{submitting ? 'btn--disabled' : ''}}"
+      disabled="{{submitting}}"
+      bindtap="onWxLogin"
+    >{{submitting ? '登录中…' : '微信一键登录'}}</button>
+
+    <view class="login-terms" bindtap="onToggleAgreement">
+      <view class="checkbox {{agreed ? 'checkbox--on' : ''}}">
+        <text class="checkbox-mark" wx:if="{{agreed}}">✓</text>
+      </view>
+      <text class="login-terms-text">已阅读并同意</text>
+      <text class="text-link" catchtap="onOpenPrivacy">《隐私政策》</text>
+      <text class="text-link" catchtap="onOpenTerms">《用户协议》</text>
+    </view>
+
+    <button wx:if="{{showOffline}}" class="btn btn--soft login-offline" bindtap="onOfflineTry">
+      离线体验（无需登录）
+    </button>
+  </view>
+
+  <text class="login-foot">登录仅用于识别你的账号，不会获取你的微信聊天、相册或位置信息</text>
+</view>

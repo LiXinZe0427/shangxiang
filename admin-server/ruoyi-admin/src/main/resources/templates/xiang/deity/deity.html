@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+	<th:block th:include="include :: header('上香角色管理')" />
+	<style>
+		.deity-thumb-wrap { display: inline-block; width: 72px; height: 48px; line-height: 44px; text-align: center; border-radius: 6px; overflow: hidden; background: #f3ede3; border: 1px solid #e3d8c6; vertical-align: middle; }
+		.deity-thumb { width: 72px; height: 48px; object-fit: cover; display: inline-block; vertical-align: middle; }
+		.deity-emblem { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; background: linear-gradient(135deg, #7c4d22, #b98543); color: #fff7e8; font-family: serif; font-weight: 700; font-size: 16px; vertical-align: middle; }
+		.deity-name-main { font-weight: 600; color: #24312c; }
+		.deity-name-sub { color: #8c8678; font-size: 11px; margin-top: 2px; }
+		.deity-badge { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 11px; line-height: 1.5; }
+		.deity-badge-on { background: #e6f2e7; color: #2f7a45; border: 1px solid #b9dbbf; }
+		.deity-badge-off { background: #f4f1ec; color: #8c8678; border: 1px solid #ddd4c7; }
+		.deity-tags span { display: inline-block; margin: 1px 3px 1px 0; padding: 1px 6px; border-radius: 8px; background: #f4ede2; color: #8b6a3f; font-size: 11px; }
+		.deity-theme { color: #7a6f5e; font-size: 11px; margin-top: 2px; }
+	</style>
+</head>
+<body class="gray-bg">
+	<div class="container-div">
+		<div class="row">
+			<div class="col-sm-12 search-collapse">
+				<form id="deity-form">
+					<div class="select-list">
+						<ul>
+							<li>
+								角色名称：<input type="text" name="name" maxlength="40"/>
+							</li>
+							<li>
+								英文标识：<input type="text" name="slug" maxlength="30"/>
+							</li>
+							<li>
+								分类：<input type="text" name="category" maxlength="30" placeholder="如 民俗信仰 / 佛教"/>
+							</li>
+							<li>
+								上架状态：<select name="isActive">
+									<option value="">所有</option>
+									<option value="1">上架</option>
+									<option value="0">下架</option>
+								</select>
+							</li>
+							<li>
+								<a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+							    <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+							</li>
+						</ul>
+					</div>
+				</form>
+			</div>
+
+			<div class="btn-group-sm" id="toolbar" role="group">
+				<a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="xiang:deity:add">
+	                <i class="fa fa-plus"></i> 新增上香角色
+	            </a>
+				<a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="xiang:deity:edit">
+		            <i class="fa fa-edit"></i> 修改
+		        </a>
+				<a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="xiang:deity:remove">
+		            <i class="fa fa-remove"></i> 删除
+		        </a>
+				<a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="xiang:deity:export">
+		            <i class="fa fa-download"></i> 导出
+		        </a>
+	        </div>
+
+	        <div class="col-sm-12 select-table table-striped">
+			    <table id="bootstrap-table"></table>
+			</div>
+		</div>
+	</div>
+	<th:block th:include="include :: footer" />
+	<script th:inline="javascript">
+		var editFlag = [[${@permission.hasPermi('xiang:deity:edit')}]];
+		var removeFlag = [[${@permission.hasPermi('xiang:deity:remove')}]];
+		var prefix = ctx + "xiang/deity";
+		var themeNames = { amber: '琥珀暖金', jade: '松石青绿', lotus: '藕荷紫', crimson: '朱砂红', ocean: '海青蓝', earth: '土地赭', ink: '墨青' };
+
+		function escapeText(value) {
+			if (value === null || value === undefined) return '';
+			return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+		}
+
+		function artFormatter(value, row) {
+			var emblem = escapeText(row.emblem || '福');
+			var img = '';
+			if (row.slug) {
+				img = '<img class="deity-thumb" src="' + ctx + 'xiang/roles/' + encodeURIComponent(row.slug) + '.jpg" alt="' + escapeText(row.name) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-flex\';"><span class="deity-emblem" style="display:none;">' + emblem + '</span>';
+			} else {
+				img = '<span class="deity-emblem">' + emblem + '</span>';
+			}
+			return '<span class="deity-thumb-wrap">' + img + '</span>';
+		}
+
+		function nameFormatter(value, row) {
+			return '<div class="deity-name-main">' + escapeText(row.name) + '</div><div class="deity-name-sub">#' + row.id + ' · ' + escapeText(row.slug) + '</div>';
+		}
+
+		function themeFormatter(value, row) {
+			var theme = escapeText(row.theme || 'ink');
+			return '<span class="deity-emblem" style="width:26px;height:26px;font-size:13px;border-radius:7px;margin-right:5px;">' + escapeText(row.emblem || '') + '</span><span>' + theme + '</span><div class="deity-theme">' + escapeText(themeNames[row.theme] || '') + '</div>';
+		}
+
+		function activeFormatter(value, row) {
+			return value == 1
+				? '<span class="deity-badge deity-badge-on">上架</span>'
+				: '<span class="deity-badge deity-badge-off">下架</span>';
+		}
+
+		function tagsFormatter(value, row) {
+			if (!row.tags) return '<span style="color:#aaa;">—</span>';
+			var html = [];
+			String(row.tags).split(',').forEach(function(tag) {
+				if (tag) html.push('<span>' + escapeText(tag) + '</span>');
+			});
+			return '<div class="deity-tags">' + html.join('') + '</div>';
+		}
+
+		$(function() {
+		    var options = {
+		        url: prefix + "/list",
+		        createUrl: prefix + "/add",
+		        updateUrl: prefix + "/edit/{id}",
+		        removeUrl: prefix + "/remove",
+		        exportUrl: prefix + "/export",
+		        modalName: "上香角色",
+		        columns: [{
+		            checkbox: true
+		        },
+		        {
+		            field: 'id',
+		            title: '编号',
+		            width: 50,
+		            align: 'center',
+		            visible: false
+		        },
+		        {
+		            field: 'slug',
+		            title: '角色形象',
+		            width: 84,
+		            align: 'center',
+		            formatter: artFormatter
+		        },
+		        {
+		            field: 'name',
+		            title: '名称 / 标识',
+		            width: 150,
+		            formatter: nameFormatter
+		        },
+		        {
+		            field: 'title',
+		            title: '称号短语',
+		            width: 170
+		        },
+		        {
+		            field: 'category',
+		            title: '分类',
+		            width: 88,
+		            align: 'center'
+		        },
+		        {
+		            field: 'theme',
+		            title: '徽记 / 主题',
+		            width: 126,
+		            formatter: themeFormatter
+		        },
+		        {
+		            field: 'blessing',
+		            title: '祝祷语',
+		            width: 180
+		        },
+		        {
+		            field: 'tags',
+		            title: '标签',
+		            width: 140,
+		            formatter: tagsFormatter
+		        },
+		        {
+		            field: 'sortOrder',
+		            title: '排序',
+		            width: 62,
+		            align: 'center',
+		            sortable: true
+		        },
+		        {
+		            field: 'isActive',
+		            title: '状态',
+		            width: 68,
+		            align: 'center',
+		            formatter: activeFormatter
+		        },
+		        {
+		            field: 'updateTime',
+		            title: '更新时间',
+		            width: 138,
+		            sortable: true
+		        },
+		        {
+		            title: '操作',
+		            width: 118,
+		            align: 'center',
+		            formatter: function(value, row, index) {
+		                var actions = [];
+		                actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+		                actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+		                return actions.join('');
+		            }
+		        }]
+		    };
+		    $.table.init(options);
+		});
+	</script>
+</body>
+</html>

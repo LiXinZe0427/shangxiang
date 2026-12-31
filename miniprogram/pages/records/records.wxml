@@ -1,0 +1,136 @@
+<view class="page-records">
+  <!-- 顶部统计 -->
+  <view class="records-hero">
+    <view class="records-hero-glow"></view>
+    <text class="records-eyebrow">MEMORIES &amp; WISHES</text>
+    <text class="records-title serif">香火有记，思念有痕</text>
+    <text class="records-desc">每一次诚心敬奉，都被认真安放。</text>
+    <view class="records-stats">
+      <view class="rstat">
+        <view class="rstat-num-row">
+          <text class="rstat-num serif">{{stats.offeringCount}}</text>
+          <text class="rstat-unit">次</text>
+        </view>
+        <text class="rstat-label">累计敬香</text>
+      </view>
+      <view class="rstat-sep"></view>
+      <view class="rstat">
+        <view class="rstat-num-row">
+          <text class="rstat-num serif">{{stats.wishCount}}</text>
+          <text class="rstat-unit">条</text>
+        </view>
+        <text class="rstat-label">祈愿留言</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-pad records-body">
+    <view class="demo-banner" wx:if="{{demoMode}}">
+      <view class="demo-dot"></view>
+      <text class="demo-text">演示模式 · 记录暂存本机，连接后端后写入 MySQL</text>
+      <text class="demo-action" bindtap="onBannerRetry">重试</text>
+    </view>
+
+    <!-- 筛选 -->
+    <view class="filter-row">
+      <view
+        class="filter-pill {{filter === item.key ? 'filter-pill--active' : ''}}"
+        wx:for="{{filters}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="onFilterTap"
+        hover-class="tap-hover"
+      >
+        <text>{{item.label}}</text>
+        <text class="filter-count">{{item.key === 'all' ? stats.offeringCount : item.key === 'wish' ? stats.wishCount : stats.offeringCount - stats.wishCount}}</text>
+      </view>
+    </view>
+
+    <!-- 加载态 -->
+    <view class="records-skeleton" wx:if="{{loadState === 'loading'}}">
+      <view class="skeleton rsk-card" wx:for="{{skeletonItems}}" wx:key="*this"></view>
+    </view>
+
+    <!-- 错误态 -->
+    <view class="card state-box records-state" wx:elif="{{loadState === 'error'}}">
+      <view class="state-seal">缓</view>
+      <text class="state-title">香火簿暂未打开</text>
+      <text class="state-desc">{{errorMessage}}</text>
+      <button class="btn btn--primary btn--sm state-btn" hover-class="btn-hover" bindtap="onRetry">重新加载</button>
+    </view>
+
+    <!-- 记录列表 -->
+    <block wx:else>
+      <view class="record-list" wx:if="{{items.length > 0}}">
+        <view class="record-card card fade-up" wx:for="{{items}}" wx:key="id">
+          <view class="record-top">
+            <view class="emblem emblem--sm emblem--{{item.theme}}">{{item.emblem}}</view>
+            <view class="record-headinfo">
+              <view class="record-name-row">
+                <text class="record-name serif">{{item.deityName}}</text>
+                <text class="record-kind">{{item.targetType === 'custom' ? '自定义纪念' : '预设对象'}}</text>
+              </view>
+              <text class="record-sub">{{item.deityTitle}}</text>
+            </view>
+            <text class="record-status {{item.hasWish ? 'record-status--wished' : ''}}">{{item.hasWish ? '已祈愿' : '已敬香'}}</text>
+          </view>
+
+          <view class="record-meta-row">
+            <text class="record-time">{{item.timeText}}</text>
+            <text class="record-dot">·</text>
+            <text class="record-incense">清香 {{item.incenseCount}} 炷</text>
+          </view>
+
+          <view class="record-wish" wx:if="{{item.hasWish}}">
+            <text class="record-wish-mark serif">“</text>
+            <text class="record-wish-text serif">{{item.wishContent}}</text>
+            <view class="record-wish-foot">
+              <text class="record-wish-meta">{{item.wishTimeText}} 寄出</text>
+            </view>
+          </view>
+          <view class="record-nowish" wx:else>
+            <view class="record-nowish-dot"></view>
+            <text>此次敬香未留祈愿，心意已达。</text>
+          </view>
+
+          <view class="record-foot" wx:if="{{item.targetId}}">
+            <view class="record-again" data-index="{{index}}" bindtap="onAltarFromRecord" hover-class="tap-hover">
+              <text>再敬一炷</text>
+              <text class="record-again-arrow">→</text>
+            </view>
+          </view>
+          <view class="record-foot record-foot--plain" wx:elif="{{item.targetType === 'custom'}}">
+            <text class="record-foot-note">原自定义对象已删除，这份记录仍被保留</text>
+          </view>
+        </view>
+
+        <view class="list-end" wx:if="{{loadingMore}}">
+          <view class="spinner list-spinner"></view>
+          <text>正在加载更多…</text>
+        </view>
+        <view class="list-end" wx:elif="{{!pagination.hasMore}}">
+          <view class="list-end-line"></view>
+          <text>已显示全部 {{pagination.total}} 条记录</text>
+          <view class="list-end-line"></view>
+        </view>
+        <view class="list-end list-end--more" wx:else bindtap="onLoadMoreTap" hover-class="tap-hover">
+          <text>上滑加载更多</text>
+        </view>
+      </view>
+
+      <!-- 空态 -->
+      <view class="card state-box records-empty" wx:else>
+        <view class="state-seal">{{filter === 'all' ? '香' : '空'}}</view>
+        <text class="state-title">{{filter === 'all' ? '还没有祭拜记录' : '这个筛选下还没有记录'}}</text>
+        <text class="state-desc">{{filter === 'all' ? '择一位所敬所念，点一炷清香，把此刻的心意留下来。' : '换个筛选条件看看，或去敬一炷清香。'}}</text>
+        <button class="btn btn--primary btn--sm state-btn" hover-class="btn-hover" wx:if="{{filter === 'all'}}" bindtap="onGoDeities">去敬一炷香</button>
+        <button class="btn btn--ghost btn--sm state-btn" hover-class="btn-hover" wx:else bindtap="onClearFilter">查看全部记录</button>
+      </view>
+    </block>
+  </view>
+
+  <view class="records-footer">
+    <view class="records-footer-line"></view>
+    <text class="records-footer-text">慎终追远 · 心存感念</text>
+  </view>
+</view>

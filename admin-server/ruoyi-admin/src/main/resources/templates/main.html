@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>香云柱后台管理</title>
+    <link rel="shortcut icon" href="favicon.ico">
+    <link href="../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}" rel="stylesheet"/>
+    <link href="../static/css/font-awesome.min.css" th:href="@{/css/font-awesome.min.css}" rel="stylesheet"/>
+    <link href="../static/css/style.min.css" th:href="@{/css/style.min.css}" rel="stylesheet"/>
+    <style>
+        .yx-main { padding: 24px 28px 34px; }
+        .yx-hero { position: relative; overflow: hidden; padding: 30px 34px; border-radius: 14px; color: #f7f0e2; background: linear-gradient(135deg, #11221f 0%, #1d3a34 56%, #2b463d 100%); box-shadow: 0 12px 26px rgba(18, 38, 33, .18); }
+        .yx-hero::after { content: "香"; position: absolute; right: 26px; top: -24px; font-family: "Songti SC", SimSun, serif; font-size: 170px; line-height: 1; color: rgba(226, 190, 128, .09); pointer-events: none; }
+        .yx-kicker { color: #d3b078; font-size: 12px; letter-spacing: 4px; font-weight: 600; }
+        .yx-title { margin: 10px 0 8px; font-family: "Songti SC", SimSun, serif; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+        .yx-desc { max-width: 720px; color: rgba(247, 240, 226, .75); font-size: 14px; line-height: 1.8; margin-bottom: 0; }
+        .yx-user { display: inline-block; margin-top: 16px; padding: 5px 14px; border: 1px solid rgba(224, 194, 138, .36); border-radius: 18px; color: #edcf9b; font-size: 12px; }
+        .yx-stat-row { margin: 22px -8px 4px; }
+        .yx-stat { display: block; margin: 0 8px 16px; padding: 20px 20px 18px; border-radius: 12px; background: #fff; border: 1px solid #e9e2d6; box-shadow: 0 6px 14px rgba(72, 56, 34, .05); text-decoration: none !important; }
+        .yx-stat:hover { border-color: #d7c5a6; box-shadow: 0 8px 18px rgba(72, 56, 34, .1); }
+        .yx-stat-label { color: #8c8376; font-size: 13px; }
+        .yx-stat-num { margin-top: 6px; color: #1f3b35; font-family: "Songti SC", SimSun, serif; font-size: 36px; font-weight: 700; line-height: 1.2; }
+        .yx-stat-sub { color: #a59b8b; font-size: 12px; margin-top: 4px; }
+        .yx-stat-icon { float: right; width: 42px; height: 42px; line-height: 42px; text-align: center; border-radius: 11px; background: #f4ede1; color: #a47b42; font-size: 19px; }
+        .yx-panel { margin-top: 10px; padding: 24px 22px 10px; border-radius: 12px; background: #fff; border: 1px solid #e9e2d6; box-shadow: 0 6px 14px rgba(72, 56, 34, .05); }
+        .yx-panel-title { margin: 0 0 16px; font-family: "Songti SC", SimSun, serif; font-size: 19px; font-weight: 700; color: #2c342f; }
+        .yx-link { display: block; margin-bottom: 14px; padding: 16px 16px 14px; border: 1px solid #ece5da; border-radius: 10px; background: #fcfaf6; color: #44504a; text-decoration: none !important; transition: all .15s ease; }
+        .yx-link:hover { background: #f7f0e4; border-color: #d8c6a7; color: #24352f; }
+        .yx-link i { display: inline-block; width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 8px; background: #1f3f38; color: #f2d8a8; font-size: 14px; margin-right: 10px; }
+        .yx-link strong { font-size: 14px; }
+        .yx-link small { display: block; margin: 8px 0 0 41px; color: #92897b; font-size: 12px; line-height: 1.65; }
+        .yx-tip { margin-top: 8px; color: #9a9183; font-size: 12px; line-height: 1.8; }
+    </style>
+</head>
+<body class="gray-bg">
+    <div class="yx-main">
+        <div class="yx-hero">
+            <div class="yx-kicker">YUN SHANG XIANG · ADMIN</div>
+            <div class="yx-title">香云柱 · 后台管理系统</div>
+            <p class="yx-desc">一炷清香，用心守护每一份祈愿。在这里维护上香角色形象与介绍，管理后台用户、角色与菜单权限，并追溯每一次操作与登录记录。</p>
+            <span class="yx-user"><i class="fa fa-user-circle-o"></i> 当前登录：[[${loginName}]] · RuoYi [[${version}]]</span>
+        </div>
+
+        <div class="row yx-stat-row">
+            <div class="col-sm-3 col-xs-6">
+                <a class="yx-stat" href="javascript:void(0)" onclick="parent.$.modal.openTab('上香角色管理', ctx + 'xiang/deity')">
+                    <span class="yx-stat-icon"><i class="fa fa-fire"></i></span>
+                    <div class="yx-stat-label">上架上香角色</div>
+                    <div class="yx-stat-num">[[${deityActive}]]<small style="font-size:13px;color:#9b9283;font-family:inherit;font-weight:400;"> / [[${deityTotal}]]</small></div>
+                    <div class="yx-stat-sub">小程序当前可见角色</div>
+                </a>
+            </div>
+            <div class="col-sm-3 col-xs-6">
+                <a class="yx-stat" href="javascript:void(0)" onclick="parent.$.modal.openTab('上香角色管理', ctx + 'xiang/deity')">
+                    <span class="yx-stat-icon"><i class="fa fa-leaf"></i></span>
+                    <div class="yx-stat-label">累计上香记录</div>
+                    <div class="yx-stat-num">[[${offeringTotal}]]</div>
+                    <div class="yx-stat-sub">来自 offerings 表</div>
+                </a>
+            </div>
+            <div class="col-sm-3 col-xs-6">
+                <a class="yx-stat" href="javascript:void(0)" onclick="parent.$.modal.openTab('上香角色管理', ctx + 'xiang/deity')">
+                    <span class="yx-stat-icon"><i class="fa fa-sun-o"></i></span>
+                    <div class="yx-stat-label">今日幸运签</div>
+                    <div class="yx-stat-num">[[${fortuneToday}]]</div>
+                    <div class="yx-stat-sub">北京时间今日已抽签数</div>
+                </a>
+            </div>
+            <div class="col-sm-3 col-xs-6">
+                <a class="yx-stat" href="javascript:void(0)" onclick="parent.$.modal.openTab('操作日志', ctx + 'monitor/operlog')">
+                    <span class="yx-stat-icon"><i class="fa fa-clock-o"></i></span>
+                    <div class="yx-stat-label">燃烧中香炉</div>
+                    <div class="yx-stat-num">[[${censerBurning}]]</div>
+                    <div class="yx-stat-sub">后台用户 [[${userTotal}]] 人</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-7">
+                <div class="yx-panel">
+                    <h3 class="yx-panel-title">常用管理入口</h3>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <a class="yx-link" href="javascript:void(0)" onclick="parent.$.modal.openTab('上香角色管理', ctx + 'xiang/deity')">
+                                <i class="fa fa-fire"></i><strong>上香角色管理</strong>
+                                <small>维护角色名称、称号、介绍、祝祷语、徽记、主题、标签、排序与上下架。</small>
+                            </a>
+                        </div>
+                        <div class="col-sm-6">
+                            <a class="yx-link" href="javascript:void(0)" onclick="parent.$.modal.openTab('用户管理', ctx + 'system/user')">
+                                <i class="fa fa-user-o"></i><strong>用户管理</strong>
+                                <small>新增后台账号、分配部门 / 岗位、重置密码、停用与启用账号。</small>
+                            </a>
+                        </div>
+                        <div class="col-sm-6">
+                            <a class="yx-link" href="javascript:void(0)" onclick="parent.$.modal.openTab('角色管理', ctx + 'system/role')">
+                                <i class="fa fa-user-secret"></i><strong>角色管理</strong>
+                                <small>配置角色与菜单权限，按岗位分配数据范围与最小权限。</small>
+                            </a>
+                        </div>
+                        <div class="col-sm-6">
+                            <a class="yx-link" href="javascript:void(0)" onclick="parent.$.modal.openTab('菜单管理', ctx + 'system/menu')">
+                                <i class="fa fa-th-list"></i><strong>菜单管理</strong>
+                                <small>维护目录、菜单与按钮权限标识，控制后台功能可见性。</small>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-5">
+                <div class="yx-panel">
+                    <h3 class="yx-panel-title">日志与审计</h3>
+                    <a class="yx-link" href="javascript:void(0)" onclick="parent.$.modal.openTab('操作日志', ctx + 'monitor/operlog')">
+                        <i class="fa fa-history"></i><strong>操作日志</strong>
+                        <small>记录后台增删改与导出操作（含上香角色管理），支持按标题、操作人、时间与结果检索。</small>
+                    </a>
+                    <a class="yx-link" href="javascript:void(0)" onclick="parent.$.modal.openTab('登录日志', ctx + 'monitor/logininfor')">
+                        <i class="fa fa-sign-in"></i><strong>登录日志</strong>
+                        <small>记录后台账号登录成功 / 失败、IP、浏览器与时间，便于安全审计。</small>
+                    </a>
+                    <p class="yx-tip"><i class="fa fa-shield"></i> 提示：首次登录后请尽快在右上角「修改密码」中更换 admin 默认密码；上香角色有上香或抽签记录时只能下架，不能删除。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script th:inline="javascript">
+        var ctx = [[@{/}]];
+    </script>
+</body>
+</html>

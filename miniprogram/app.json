@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/deities/deities",
+    "pages/records/records",
+    "pages/altar/altar",
+    "pages/custom/custom",
+    "pages/agreement/agreement"
+  ],
+  "window": {
+    "navigationBarTitleText": "香云柱",
+    "navigationBarBackgroundColor": "#f4efe6",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4efe6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8b8477",
+    "selectedColor": "#1c3b36",
+    "backgroundColor": "#fbf8f2",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/deities/deities",
+        "text": "祭拜"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "记录"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

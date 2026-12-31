@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "祭拜记录",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f4efe6",
+  "backgroundTextStyle": "dark",
+  "usingComponents": {}
+}

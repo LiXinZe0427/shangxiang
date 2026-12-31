@@ -1,0 +1,49 @@
+.agreement-page {
+  min-height: 100vh;
+  padding: 44rpx 32rpx 80rpx;
+  box-sizing: border-box;
+}
+
+.agreement-head {
+  padding: 12rpx 8rpx 30rpx;
+}
+
+.agreement-title {
+  display: block;
+  color: #22302b;
+  font-size: 42rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+}
+
+.agreement-date {
+  display: block;
+  margin-top: 10rpx;
+  color: #9a9184;
+  font-size: 23rpx;
+}
+
+.agreement-card {
+  padding: 40rpx 34rpx;
+}
+
+.agreement-block {
+  margin-bottom: 8rpx;
+}
+
+.agreement-block--heading {
+  margin-top: 26rpx;
+}
+
+.agreement-text {
+  display: block;
+  color: #4a443a;
+  font-size: 25rpx;
+  line-height: 1.85;
+  white-space: pre-wrap;
+}
+
+.agreement-block--heading .agreement-text {
+  color: #22302b;
+  font-weight: 600;
+}

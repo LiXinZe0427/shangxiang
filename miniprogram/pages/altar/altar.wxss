@@ -1,0 +1,3159 @@
+.page-altar-altar {
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #f4efe6;
+}
+
+.page-altar {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  padding: 90rpx 48rpx 80rpx;
+  background: radial-gradient(ellipse at 50% 18%, #223e37 0%, #0e1b18 72%);
+  color: #f6efe1;
+}
+
+.page-altar--loading {
+  justify-content: center;
+  padding: 0;
+}
+
+.altar-loading-spinner {
+  border-color: rgba(211, 176, 120, 0.22);
+  border-top-color: #d3b078;
+}
+
+.altar-invalid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 110rpx;
+  text-align: center;
+}
+
+.altar-state-seal {
+  width: 108rpx;
+  height: 108rpx;
+  border: 2rpx solid rgba(211, 176, 120, 0.34);
+  background: rgba(211, 176, 120, 0.1);
+  color: #d3b078;
+  font-size: 44rpx;
+}
+
+.altar-invalid-title {
+  margin-top: 34rpx;
+  color: #fbf5e8;
+  font-size: 42rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.altar-invalid-desc {
+  max-width: 520rpx;
+  margin-top: 16rpx;
+  color: rgba(246, 239, 225, 0.62);
+  font-size: 26rpx;
+  line-height: 1.75;
+}
+
+.altar-invalid-btn {
+  width: 340rpx;
+  margin-top: 50rpx;
+}
+
+/* ========== 香炉场景 ========== */
+.altar-scene {
+  position: relative;
+  padding: 50rpx 32rpx 78rpx;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 28%, #2a473f 0%, #182e28 44%, #0d1a17 100%);
+  color: #f6efe1;
+}
+
+.scene-glow {
+  position: absolute;
+  top: 54rpx;
+  left: 50%;
+  width: 580rpx;
+  height: 580rpx;
+  margin-left: -290rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 176, 110, 0.18) 0%, rgba(214, 176, 110, 0.05) 42%, rgba(214, 176, 110, 0) 68%);
+  opacity: 0.8;
+  transition: opacity 0.8s ease;
+}
+
+.altar-scene.is-lit .scene-glow {
+  background: radial-gradient(circle, rgba(226, 168, 88, 0.26) 0%, rgba(214, 176, 110, 0.08) 42%, rgba(214, 176, 110, 0) 68%);
+  opacity: 1;
+}
+
+.scene-frame {
+  position: absolute;
+  top: 26rpx;
+  right: 26rpx;
+  bottom: 60rpx;
+  left: 26rpx;
+  z-index: 1;
+  border: 1rpx solid rgba(214, 182, 122, 0.13);
+  border-radius: 34rpx;
+  pointer-events: none;
+}
+
+.frame-corner {
+  position: absolute;
+  width: 30rpx;
+  height: 30rpx;
+  border-color: rgba(214, 182, 122, 0.46);
+  border-style: solid;
+  border-width: 0;
+}
+
+.frame-corner--tl {
+  top: -2rpx;
+  left: -2rpx;
+  border-top-width: 3rpx;
+  border-left-width: 3rpx;
+  border-top-left-radius: 14rpx;
+}
+
+.frame-corner--tr {
+  top: -2rpx;
+  right: -2rpx;
+  border-top-width: 3rpx;
+  border-right-width: 3rpx;
+  border-top-right-radius: 14rpx;
+}
+
+.frame-corner--bl {
+  bottom: -2rpx;
+  left: -2rpx;
+  border-bottom-width: 3rpx;
+  border-left-width: 3rpx;
+  border-bottom-left-radius: 14rpx;
+}
+
+.frame-corner--br {
+  right: -2rpx;
+  bottom: -2rpx;
+  border-right-width: 3rpx;
+  border-bottom-width: 3rpx;
+  border-bottom-right-radius: 14rpx;
+}
+
+.scene-head {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.scene-eyebrow {
+  padding-left: 8rpx;
+  color: #d3b078;
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 8rpx;
+  line-height: 1.4;
+}
+
+.altar-emblem {
+  width: 116rpx;
+  height: 116rpx;
+  margin-top: 22rpx;
+  border-radius: 32rpx;
+  font-size: 54rpx;
+  box-shadow: 0 0 0 2rpx rgba(224, 194, 138, 0.34), 0 0 44rpx rgba(214, 176, 110, 0.22), 0 16rpx 30rpx rgba(0, 0, 0, 0.3);
+}
+
+.altar-emblem::after {
+  top: 10rpx;
+  right: 10rpx;
+  bottom: 10rpx;
+  left: 10rpx;
+  border-radius: 21rpx;
+}
+
+.altar-name {
+  display: block;
+  margin-top: 20rpx;
+  color: #fbf5e8;
+  font-size: 48rpx;
+  font-weight: 700;
+  letter-spacing: 4rpx;
+  line-height: 1.28;
+  text-shadow: 0 4rpx 18rpx rgba(0, 0, 0, 0.3);
+}
+
+.altar-title {
+  display: block;
+  margin-top: 6rpx;
+  color: rgba(247, 240, 226, 0.62);
+  font-size: 23rpx;
+  letter-spacing: 2rpx;
+  line-height: 1.55;
+}
+
+.altar-bless-wrap {
+  display: flex;
+  max-width: 620rpx;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18rpx;
+}
+
+.altar-bless-line {
+  width: 36rpx;
+  height: 1rpx;
+  flex-shrink: 0;
+  background: rgba(211, 176, 120, 0.4);
+}
+
+.altar-blessing {
+  margin: 0 18rpx;
+  color: #d8b985;
+  font-size: 25rpx;
+  letter-spacing: 2rpx;
+  line-height: 1.5;
+}
+
+/* ========== 动态香炉与清香：以炉口中心为原点 ========== */
+.altar-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 330rpx;
+  margin-top: 18rpx;
+}
+
+.stage-shadow {
+  position: absolute;
+  bottom: 14rpx;
+  left: 50%;
+  z-index: 0;
+  width: 440rpx;
+  height: 56rpx;
+  margin-left: -220rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+.censer-rig {
+  position: absolute;
+  left: 50%;
+  bottom: 178rpx;
+  z-index: 2;
+  width: 0;
+  height: 0;
+}
+
+/* 炉烟：仅燃烧中升起 */
+.smoke-group {
+  position: absolute;
+  bottom: 14rpx;
+  left: 0;
+  z-index: 1;
+  width: 160rpx;
+  height: 260rpx;
+  margin-left: -80rpx;
+  pointer-events: none;
+}
+
+.smoke {
+  position: absolute;
+  bottom: 0;
+  width: 46rpx;
+  height: 250rpx;
+  border-left: 3rpx solid rgba(238, 226, 205, 0.42);
+  border-radius: 50%;
+  opacity: 0;
+  animation: smokeRise 5.4s ease-in-out infinite;
+}
+
+.smoke-1 {
+  left: 40rpx;
+}
+
+.smoke-2 {
+  left: 66rpx;
+  height: 278rpx;
+  animation-delay: 1.1s;
+}
+
+.smoke-3 {
+  left: 94rpx;
+  height: 236rpx;
+  animation-delay: 2.3s;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18rpx, 0) scaleY(0.72) rotate(0deg);
+  }
+  16% {
+    opacity: 0.6;
+  }
+  48% {
+    opacity: 0.4;
+    transform: translate3d(-12rpx, -72rpx, 0) scaleY(0.92) rotate(5deg);
+  }
+  78% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10rpx, -150rpx, 0) scaleY(1.08) rotate(-6deg);
+  }
+}
+
+/* 供桌香灰：10 次燃尽起从炉底向两侧铺开 */
+.ash-table {
+  position: absolute;
+  top: 110rpx;
+  left: 0;
+  z-index: 1;
+  width: 440rpx;
+  height: 74rpx;
+  margin-left: -220rpx;
+  pointer-events: none;
+}
+
+.ash-table-mound {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 4rpx 4rpx;
+  background: radial-gradient(ellipse at 50% 100%, #d8d2c6 0%, #aaa394 60%, #8b8477 100%);
+  transition: width 0.8s ease, height 0.8s ease, opacity 0.8s ease;
+}
+
+.ash-table-mound--main {
+  z-index: 2;
+}
+
+.ash-table-mound--left {
+  left: 28%;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 100%, #e2ddd2 0%, #b8b1a2 60%, #948d80 100%);
+}
+
+.ash-table-mound--right {
+  left: 72%;
+  z-index: 1;
+  background: radial-gradient(ellipse at 50% 100%, #d0cabe 0%, #a29b8d 60%, #847d70 100%);
+}
+
+.ash-speck {
+  position: absolute;
+  width: 10rpx;
+  height: 5rpx;
+  border-radius: 50%;
+  background: #cbc5b9;
+  transition: opacity 0.8s ease;
+}
+
+.ash-speck--1 { left: 16%; bottom: 12rpx; transform: rotate(-12deg); }
+.ash-speck--2 { right: 18%; bottom: 18rpx; transform: rotate(9deg); }
+.ash-speck--3 { left: 34%; bottom: 34rpx; transform: rotate(-6deg); }
+
+/* 香炉：耳、足、炉身（表面随供桌灰覆灰）、炉沿 */
+.censer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 320rpx;
+  height: 200rpx;
+  margin-left: -160rpx;
+}
+
+.censer-ear {
+  position: absolute;
+  top: 36rpx;
+  z-index: 1;
+  width: 50rpx;
+  height: 70rpx;
+  border: 11rpx solid #8b6235;
+  border-radius: 50%;
+  box-shadow: inset 2rpx 2rpx 4rpx rgba(255, 231, 187, 0.2);
+}
+
+.ear-left { left: -16rpx; }
+.ear-right { right: -16rpx; }
+
+.censer-foot {
+  position: absolute;
+  top: 132rpx;
+  z-index: 1;
+  width: 36rpx;
+  height: 52rpx;
+  border-radius: 0 0 20rpx 20rpx;
+  background: linear-gradient(180deg, #624423 0%, #3e2a15 100%);
+  box-shadow: 0 6rpx 8rpx rgba(0, 0, 0, 0.25);
+}
+
+.foot-left { left: 52rpx; }
+.foot-center { left: 142rpx; }
+.foot-right { right: 52rpx; }
+
+.censer-body {
+  position: absolute;
+  top: 18rpx;
+  left: 30rpx;
+  z-index: 2;
+  width: 260rpx;
+  height: 122rpx;
+  overflow: hidden;
+  border-radius: 20rpx 20rpx 130rpx 130rpx / 14rpx 14rpx 96rpx 96rpx;
+  background: linear-gradient(180deg, #b08047 0%, #8a5f34 36%, #5d3e20 74%, #49301a 100%);
+  box-shadow: inset 0 0 0 3rpx rgba(245, 218, 168, 0.22), inset 0 18rpx 22rpx rgba(255, 224, 165, 0.16), inset 0 -26rpx 34rpx rgba(0, 0, 0, 0.34), 0 20rpx 30rpx rgba(0, 0, 0, 0.36);
+  transition: box-shadow 0.6s ease;
+}
+
+.censer-body::after {
+  position: absolute;
+  top: 10rpx;
+  right: 14rpx;
+  bottom: 10rpx;
+  left: 14rpx;
+  border: 2rpx solid rgba(245, 221, 178, 0.1);
+  border-radius: 16rpx 16rpx 110rpx 110rpx / 10rpx 10rpx 84rpx 84rpx;
+  content: "";
+}
+
+/* 炉身外部覆灰：随供桌灰阶段渐显 */
+.censer-dust {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  height: 46%;
+  border-radius: 0 0 120rpx 120rpx / 0 0 86rpx 86rpx;
+  background: linear-gradient(180deg, rgba(196, 190, 178, 0) 0%, rgba(184, 178, 166, 0.52) 62%, rgba(166, 160, 148, 0.72) 100%);
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+
+.censer-band {
+  position: absolute;
+  top: 36rpx;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 12rpx;
+  background: linear-gradient(180deg, rgba(245, 221, 178, 0.5) 0%, rgba(118, 83, 44, 0.14) 100%);
+}
+
+.censer-glyph {
+  position: absolute;
+  top: 46rpx;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  color: rgba(250, 231, 196, 0.66);
+  font-size: 42rpx;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow: 0 2rpx 3rpx rgba(30, 18, 6, 0.4);
+}
+
+.censer-rim {
+  position: absolute;
+  top: -23rpx;
+  left: 0;
+  z-index: 4;
+  width: 320rpx;
+  height: 46rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e7c78f 0%, #b98b52 52%, #7d592f 100%);
+  box-shadow: 0 5rpx 10rpx rgba(0, 0, 0, 0.32), inset 0 3rpx 4rpx rgba(255, 247, 227, 0.45);
+}
+
+/* 燃烧中：炉身泛起暖金火光；清理后短暂抛光 */
+.altar-scene.is-burning .censer-body {
+  box-shadow: inset 0 0 0 3rpx rgba(255, 216, 152, 0.34), inset 0 18rpx 26rpx rgba(255, 200, 128, 0.24), inset 0 -26rpx 34rpx rgba(0, 0, 0, 0.34), 0 0 32rpx rgba(232, 148, 62, 0.24), 0 20rpx 30rpx rgba(0, 0, 0, 0.36);
+}
+
+.censer--polished .censer-body {
+  animation: censerPolish 0.9s ease;
+}
+
+@keyframes censerPolish {
+  0% { box-shadow: inset 0 0 0 3rpx rgba(245, 218, 168, 0.22), 0 20rpx 30rpx rgba(0, 0, 0, 0.36); }
+  40% { box-shadow: inset 0 0 0 3rpx rgba(255, 236, 194, 0.75), 0 0 40rpx rgba(255, 220, 150, 0.55), 0 20rpx 30rpx rgba(0, 0, 0, 0.36); }
+  100% { box-shadow: inset 0 0 0 3rpx rgba(245, 218, 168, 0.22), 0 20rpx 30rpx rgba(0, 0, 0, 0.36); }
+}
+
+/* 炉内香灰：在炉口内随燃尽次数堆积 */
+.censer-ash {
+  position: absolute;
+  top: -16rpx;
+  left: 0;
+  z-index: 5;
+  width: 272rpx;
+  height: 32rpx;
+  margin-left: -136rpx;
+  pointer-events: none;
+}
+
+.censer-ash-mound {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 26% 26%;
+  background: radial-gradient(ellipse at 50% 100%, #e0dbd0 0%, #b5aea0 54%, #8a8376 100%);
+  box-shadow: inset 0 3rpx 6rpx rgba(0, 0, 0, 0.18);
+  transition: width 0.8s ease, height 0.8s ease;
+}
+
+.censer-ash-glow {
+  position: absolute;
+  top: 6rpx;
+  left: 50%;
+  width: 64rpx;
+  height: 16rpx;
+  margin-left: -32rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(255, 155, 70, 0.58) 0%, rgba(255, 155, 70, 0) 72%);
+  animation: emberPulse 2.4s ease-in-out infinite;
+}
+
+/* 三支清香：从炉口中心向上生长，点香时略浮、上香后插入炉灰 */
+.incense-group {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 6;
+  width: 112rpx;
+  height: 170rpx;
+  margin-left: -56rpx;
+  transform: translateY(-28rpx);
+  transition: transform 0.78s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+.altar-scene.is-offered .incense-group {
+  transform: translateY(0);
+}
+
+.stick {
+  position: absolute;
+  bottom: 0;
+  width: 8rpx;
+  background: transparent;
+}
+
+.stick-left {
+  left: 20rpx;
+  height: 148rpx;
+  transform: rotate(-4deg);
+  transform-origin: bottom center;
+}
+
+.stick-center {
+  left: 52rpx;
+  height: 166rpx;
+}
+
+.stick-right {
+  left: 84rpx;
+  height: 144rpx;
+  transform: rotate(4deg);
+  transform-origin: bottom center;
+}
+
+.stick-ash {
+  position: absolute;
+  top: 0;
+  left: 2rpx;
+  z-index: 1;
+  width: 4rpx;
+  border-radius: 2rpx 2rpx 0 0;
+  background: linear-gradient(180deg, #d4cec5 0%, #9c968d 42%, #77726b 100%);
+  opacity: 0.94;
+  transition: height 0.9s linear;
+}
+
+.stick-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  border-radius: 4rpx 4rpx 2rpx 2rpx;
+  background: linear-gradient(180deg, #d2925f 0%, #a45c3c 46%, #7e422d 100%);
+  box-shadow: 0 2rpx 5rpx rgba(0, 0, 0, 0.3);
+  transition: height 0.9s linear;
+}
+
+.ember {
+  position: absolute;
+  top: -5rpx;
+  left: -4rpx;
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0%, #ffb347 46%, #e05f20 100%);
+  box-shadow: 0 0 16rpx 5rpx rgba(255, 145, 55, 0.75), 0 0 36rpx 10rpx rgba(255, 120, 40, 0.25);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.altar-scene.is-lit .ember {
+  opacity: 1;
+  transform: scale(1);
+  animation: emberPulse 2.2s ease-in-out infinite;
+}
+
+.altar-scene.is-lit .stick-center .ember { animation-delay: 0.3s; }
+.altar-scene.is-lit .stick-right .ember { animation-delay: 0.6s; }
+
+.altar-scene.is-offered .stick-body {
+  background: linear-gradient(180deg, #b98059 0%, #96563a 48%, #73402c 100%);
+}
+
+.altar-scene.is-offered .ember {
+  animation-duration: 2.8s;
+  box-shadow: 0 0 14rpx 4rpx rgba(255, 145, 55, 0.65), 0 0 32rpx 8rpx rgba(255, 120, 40, 0.18);
+}
+
+@keyframes emberPulse {
+  0%, 100% { opacity: 0.82; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.14); }
+}
+
+/* ===== 观音场景内的紧凑型动态香炉：对齐画面空供桌（炉口 y=74%，桌面 y=78%~82%） ===== */
+.censer-rig--compact {
+  bottom: auto;
+  top: 0;
+  left: 0;
+}
+
+.censer-rig--compact .censer { width: 104rpx; height: 62rpx; margin-left: -52rpx; }
+.censer-rig--compact .censer-ear { top: 12rpx; width: 16rpx; height: 22rpx; border-width: 4rpx; box-shadow: none; }
+.censer-rig--compact .ear-left { left: -6rpx; }
+.censer-rig--compact .ear-right { right: -6rpx; }
+.censer-rig--compact .censer-foot { top: 42rpx; width: 12rpx; height: 16rpx; border-radius: 0 0 6rpx 6rpx; box-shadow: none; }
+.censer-rig--compact .foot-left { left: 16rpx; }
+.censer-rig--compact .foot-center { left: 46rpx; }
+.censer-rig--compact .foot-right { right: 16rpx; }
+.censer-rig--compact .censer-body {
+  top: 5rpx;
+  left: 14rpx;
+  width: 76rpx;
+  height: 40rpx;
+  border-radius: 6rpx 6rpx 40rpx 40rpx / 4rpx 4rpx 30rpx 30rpx;
+  box-shadow: inset 0 0 0 1rpx rgba(245, 218, 168, 0.22), 0 6rpx 10rpx rgba(0, 0, 0, 0.28);
+}
+.censer-rig--compact .censer-body::after {
+  top: 3rpx; right: 4rpx; bottom: 3rpx; left: 4rpx;
+  border-width: 1rpx;
+  border-radius: 4rpx 4rpx 32rpx 32rpx / 2rpx 2rpx 24rpx 24rpx;
+}
+.censer-rig--compact .censer-band { top: 11rpx; height: 4rpx; }
+.censer-rig--compact .censer-glyph { top: 13rpx; font-size: 14rpx; }
+.censer-rig--compact .censer-rim {
+  top: -8rpx;
+  width: 104rpx;
+  height: 16rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3), inset 0 1rpx 2rpx rgba(255, 247, 227, 0.45);
+}
+.censer-rig--compact .censer-ash { top: -6rpx; width: 84rpx; height: 12rpx; margin-left: -42rpx; }
+.censer-rig--compact .censer-ash-glow { top: 2rpx; width: 24rpx; height: 6rpx; margin-left: -12rpx; }
+.censer-rig--compact .incense-group { width: 56rpx; height: 110rpx; margin-left: -28rpx; }
+.censer-rig--compact .stick { width: 4rpx; }
+.censer-rig--compact .stick-left { left: 12rpx; height: 100rpx; transform: rotate(-3deg); }
+.censer-rig--compact .stick-center { left: 26rpx; height: 108rpx; }
+.censer-rig--compact .stick-right { left: 40rpx; height: 98rpx; transform: rotate(3deg); }
+.censer-rig--compact .stick-ash { left: 1rpx; width: 2rpx; }
+.censer-rig--compact .ember {
+  top: -3rpx; left: -3rpx; width: 10rpx; height: 10rpx;
+  box-shadow: 0 0 10rpx 3rpx rgba(255, 145, 55, 0.6), 0 0 20rpx 6rpx rgba(255, 120, 40, 0.16);
+}
+.censer-rig--compact .smoke-group { bottom: 8rpx; width: 70rpx; height: 150rpx; margin-left: -35rpx; }
+.censer-rig--compact .smoke { width: 20rpx; height: 140rpx; border-left-width: 2rpx; }
+.censer-rig--compact .smoke-2 { height: 160rpx; }
+.censer-rig--compact .smoke-3 { height: 130rpx; }
+.censer-rig--compact .ash-table { top: 10rpx; width: 260rpx; height: 48rpx; margin-left: -130rpx; }
+.censer-rig--compact .ash-speck { width: 6rpx; height: 3rpx; }
+.censer-rig--compact .ash-speck--1 { bottom: 6rpx; }
+.censer-rig--compact .ash-speck--2 { bottom: 10rpx; }
+.censer-rig--compact .ash-speck--3 { bottom: 18rpx; }
+/* 观音页暖金背景收敛火星与烟雾光晕 */
+.scene-caption {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  height: 64rpx;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rpx;
+  color: rgba(238, 226, 205, 0.66);
+  font-size: 23rpx;
+  letter-spacing: 1rpx;
+}
+
+.caption-dot {
+  width: 8rpx;
+  height: 8rpx;
+  flex-shrink: 0;
+  margin-right: 14rpx;
+  border-radius: 50%;
+  background: #d3b078;
+  box-shadow: 0 0 10rpx rgba(211, 176, 120, 0.7);
+}
+
+.scene--guanyin .ember {
+  box-shadow: 0 0 10rpx 3rpx rgba(255, 145, 55, 0.6), 0 0 20rpx 6rpx rgba(255, 120, 40, 0.16);
+}
+.scene--guanyin .smoke {
+  border-left-color: rgba(255, 246, 228, 0.55);
+}
+
+/* ========== 操作面板 ========== */
+.altar-panel {
+  position: relative;
+  z-index: 6;
+  min-height: 560rpx;
+  margin-top: -40rpx;
+  padding: 34rpx 36rpx calc(44rpx + env(safe-area-inset-bottom));
+  border-radius: 44rpx 44rpx 0 0;
+  background: #f4efe6;
+  box-shadow: 0 -16rpx 40rpx rgba(4, 12, 10, 0.22);
+}
+
+.panel-eyebrow {
+  display: block;
+  color: #a18257;
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 5rpx;
+  line-height: 1.4;
+}
+
+.panel-title {
+  display: block;
+  margin-top: 12rpx;
+  color: #1f2a26;
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  line-height: 1.35;
+}
+
+.panel-desc {
+  display: block;
+  margin-top: 12rpx;
+  color: #7e7669;
+  font-size: 25rpx;
+  line-height: 1.72;
+}
+
+.panel-error {
+  margin-top: 18rpx;
+  padding: 14rpx 20rpx;
+  border-radius: 14rpx;
+  background: #fbefe9;
+}
+
+.panel-block--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18rpx 0 10rpx;
+  text-align: center;
+}
+
+.panel-title--sm {
+  font-size: 36rpx;
+}
+
+.panel-spinner {
+  margin-bottom: 28rpx;
+}
+
+.panel-state-seal {
+  width: 88rpx;
+  height: 88rpx;
+  margin-bottom: 22rpx;
+  font-size: 36rpx;
+}
+
+.panel-block--center .panel-desc {
+  max-width: 520rpx;
+}
+
+/* 祈愿表单顶部的香炉燃烧状态条 */
+.burn-strip {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  padding: 16rpx 22rpx;
+  border: 2rpx solid rgba(184, 149, 88, 0.24);
+  border-radius: 16rpx;
+  background: #f0e7d8;
+}
+
+.burn-strip--done {
+  border-color: rgba(102, 124, 98, 0.18);
+  background: #eef0e8;
+}
+
+.burn-strip-dot {
+  width: 12rpx;
+  height: 12rpx;
+  flex-shrink: 0;
+  margin-right: 14rpx;
+  border-radius: 50%;
+  background: #c88a3a;
+  animation: burnPulse 1.8s ease-out infinite;
+}
+
+.burn-strip--done .burn-strip-dot {
+  background: #7a9476;
+  animation: none;
+}
+
+.burn-strip-label {
+  flex: 1;
+  min-width: 0;
+  color: #5f4a2c;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.burn-strip--done .burn-strip-label {
+  color: #566b53;
+}
+
+.burn-strip-remain {
+  flex-shrink: 0;
+  color: #7e5a2b;
+  font-size: 26rpx;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.burn-strip-percent {
+  min-width: 76rpx;
+  flex-shrink: 0;
+  margin-left: 14rpx;
+  color: #9a7c4e;
+  font-size: 23rpx;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 燃烧进度卡：剩余时间、进度条、已燃百分比 */
+.burn-card {
+  width: 100%;
+  margin-top: 26rpx;
+  padding: 24rpx 24rpx 20rpx;
+  border: 2rpx solid rgba(184, 149, 88, 0.24);
+  border-radius: 24rpx;
+  background: #fbf5ea;
+  text-align: left;
+}
+
+.burn-card--panel {
+  margin-top: 28rpx;
+  background: #f8f1e4;
+}
+
+.burn-target {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid rgba(120, 98, 66, 0.1);
+}
+
+.burn-target-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 18rpx;
+}
+
+.burn-target-name {
+  display: block;
+  overflow: hidden;
+  color: #28322e;
+  font-size: 29rpx;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.burn-target-sub {
+  display: block;
+  margin-top: 4rpx;
+  color: #968b7a;
+  font-size: 21rpx;
+  line-height: 1.4;
+}
+
+.burn-target-percent {
+  flex-shrink: 0;
+  margin-left: 14rpx;
+  color: #9a7642;
+  font-size: 38rpx;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.burn-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.burn-label-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.burn-pulse {
+  width: 12rpx;
+  height: 12rpx;
+  flex-shrink: 0;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  background: #d18f3c;
+  animation: burnPulse 1.8s ease-out infinite;
+}
+
+.burn-label {
+  color: #7a5a2d;
+  font-size: 25rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.burn-time {
+  color: #7b5526;
+  font-size: 42rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.burn-bar {
+  height: 12rpx;
+  margin-top: 18rpx;
+  overflow: hidden;
+  border-radius: 6rpx;
+  background: rgba(151, 116, 66, 0.16);
+}
+
+.burn-bar-fill {
+  height: 100%;
+  border-radius: 6rpx;
+  background: linear-gradient(90deg, #d6ad6c 0%, #b88743 100%);
+  transition: width 0.9s linear;
+}
+
+.burn-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  color: #998c77;
+  font-size: 21rpx;
+  line-height: 1.5;
+}
+
+.done-hint {
+  display: block;
+  margin-top: 18rpx;
+  color: #9a9183;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+@keyframes burnPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(209, 143, 60, 0.45);
+    opacity: 1;
+  }
+  70% {
+    box-shadow: 0 0 0 10rpx rgba(209, 143, 60, 0);
+    opacity: 0.72;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(209, 143, 60, 0);
+    opacity: 1;
+  }
+}
+
+.altar-main-btn {
+  height: 94rpx;
+  margin-top: 30rpx;
+  font-size: 31rpx;
+}
+
+.flame-icon {
+  width: 26rpx;
+  height: 26rpx;
+  margin-right: 14rpx;
+  border-radius: 50% 50% 50% 4rpx;
+  background: radial-gradient(circle at 36% 64%, #fff4c9 0%, #ffb347 52%, #e76124 100%);
+  box-shadow: 0 0 14rpx rgba(255, 150, 60, 0.55);
+  transform: rotate(-45deg);
+}
+
+.incense-icon {
+  display: flex;
+  width: 38rpx;
+  height: 38rpx;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-right: 14rpx;
+  padding: 8rpx 6rpx 2rpx;
+}
+
+.incense-icon-stick {
+  position: relative;
+  width: 4rpx;
+  height: 22rpx;
+  border-radius: 2rpx;
+  background: #1b2925;
+}
+
+.incense-icon-stick::before {
+  position: absolute;
+  top: -6rpx;
+  left: -2rpx;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #ffb24a;
+  box-shadow: 0 0 6rpx rgba(255, 150, 60, 0.8);
+  content: "";
+}
+
+.incense-icon-stick:nth-child(2) {
+  height: 28rpx;
+}
+
+.altar-main-btn .incense-icon-stick {
+  background: #21312c;
+}
+
+/* 香灰满锁定卡片 */
+.ash-lock-card {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 20rpx 22rpx;
+  border: 2rpx solid rgba(164, 67, 46, 0.28);
+  border-radius: 20rpx;
+  background: #fff3ea;
+}
+
+.ash-lock-copy {
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+}
+
+.ash-lock-title {
+  display: block;
+  color: #a4432e;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.ash-lock-desc {
+  display: block;
+  margin-top: 4rpx;
+  color: #9a6b58;
+  font-size: 21rpx;
+  line-height: 1.5;
+}
+
+/* 已写祈愿预览 */
+.wish-preview {
+  margin-top: 24rpx;
+  padding: 22rpx 24rpx;
+  border: 2rpx solid rgba(120, 98, 66, 0.14);
+  border-radius: 20rpx;
+  background: #fbf8f2;
+}
+
+.wish-preview--compact {
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+}
+
+.wish-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wish-preview-label {
+  display: block;
+  color: #a18257;
+  font-size: 21rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.wish-preview-edit {
+  padding: 4rpx 12rpx;
+  color: #8e6d3c;
+  font-size: 23rpx;
+}
+
+.wish-preview-text {
+  display: block;
+  margin-top: 10rpx;
+  color: #2b322d;
+  font-size: 28rpx;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.wish-preview-text--empty {
+  color: #9a9183;
+  font-size: 25rpx;
+}
+
+/* 祈愿弹窗 */
+.wish-modal-mask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  background: rgba(9, 22, 19, 0.68);
+}
+
+.wish-modal {
+  width: 100%;
+  max-width: 620rpx;
+  padding: 40rpx 36rpx 30rpx;
+  border: 2rpx solid rgba(214, 182, 122, 0.42);
+  border-radius: 32rpx;
+  background: linear-gradient(180deg, #fcf8ef 0%, #f4ece0 100%);
+  box-shadow: 0 28rpx 70rpx rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.wish-modal-seal {
+  display: flex;
+  width: 72rpx;
+  height: 72rpx;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16rpx;
+  border: 2rpx solid rgba(160, 124, 70, 0.5);
+  border-radius: 20rpx;
+  background: #efe3cd;
+  color: #8a6434;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.wish-modal-eyebrow {
+  display: block;
+  color: #a18257;
+  font-size: 20rpx;
+  font-weight: 600;
+  letter-spacing: 6rpx;
+}
+
+.wish-modal-title {
+  display: block;
+  margin-top: 8rpx;
+  color: #1f2a26;
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.wish-modal-desc {
+  display: block;
+  margin-top: 10rpx;
+  color: #7e7669;
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.wish-input-wrap {
+  position: relative;
+  padding: 22rpx 24rpx 48rpx;
+  border: 2rpx solid rgba(93, 78, 56, 0.14);
+  border-radius: 22rpx;
+  background: #fbf8f2;
+}
+
+.wish-modal-input-wrap {
+  margin-top: 26rpx;
+  text-align: left;
+}
+
+.wish-input {
+  width: 100%;
+  height: 152rpx;
+  color: #27302c;
+  font-size: 28rpx;
+  line-height: 1.65;
+}
+
+.wish-placeholder {
+  color: #a79e90;
+  font-size: 27rpx;
+}
+
+.wish-counter {
+  position: absolute;
+  right: 24rpx;
+  bottom: 14rpx;
+  color: #a39a8c;
+  font-size: 21rpx;
+}
+
+.wish-modal-error {
+  margin-top: 14rpx;
+  color: #a4432e;
+  font-size: 23rpx;
+}
+
+.wish-modal-submit {
+  height: 92rpx;
+  margin-top: 24rpx;
+  font-size: 30rpx;
+}
+
+.wish-modal-submit.btn--disabled {
+  opacity: 0.55;
+}
+
+.wish-modal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20rpx;
+}
+
+.wish-modal-skip,
+.wish-modal-close {
+  padding: 10rpx 22rpx;
+  font-size: 24rpx;
+}
+
+.wish-modal-skip {
+  color: #8e6d3c;
+  font-weight: 500;
+}
+
+.wish-modal-close {
+  color: #9a9183;
+}
+
+/* 完成态 */
+.panel-block {
+  position: relative;
+}
+
+.panel-block--done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.done-check {
+  display: flex;
+  width: 86rpx;
+  height: 86rpx;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+  border: 2rpx solid rgba(160, 124, 70, 0.4);
+  border-radius: 50%;
+  background: #f0e6d4;
+  box-shadow: 0 10rpx 24rpx rgba(160, 124, 70, 0.16);
+}
+
+.done-check-mark {
+  display: flex;
+  width: 54rpx;
+  height: 54rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #b89558;
+  color: #1f2d28;
+  font-size: 28rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.panel-block--done .panel-desc {
+  margin-top: 10rpx;
+}
+
+.done-wish {
+  position: relative;
+  width: 100%;
+  margin-top: 24rpx;
+  padding: 30rpx 26rpx 24rpx;
+  border: 2rpx solid rgba(120, 98, 66, 0.1);
+  border-radius: 24rpx;
+  background: #fbf8f2;
+  text-align: left;
+}
+
+.done-wish-mark {
+  position: absolute;
+  top: 4rpx;
+  left: 16rpx;
+  color: rgba(160, 124, 70, 0.2);
+  font-size: 72rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.done-wish-text {
+  position: relative;
+  z-index: 1;
+  display: block;
+  color: #2b322d;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.72;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.done-wish-meta {
+  display: block;
+  margin-top: 14rpx;
+  color: #9a8f7e;
+  font-size: 22rpx;
+  text-align: right;
+}
+
+.done-meta {
+  display: block;
+  margin-top: 20rpx;
+  color: #8d8170;
+  font-size: 24rpx;
+}
+
+.done-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24rpx;
+}
+
+.done-link {
+  padding: 10rpx 28rpx;
+  color: #8e6d3c;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.done-link-sep {
+  width: 2rpx;
+  height: 24rpx;
+  background: rgba(120, 98, 66, 0.25);
+}
+
+.panel-tip {
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid rgba(120, 98, 66, 0.1);
+  color: #9a9183;
+  font-size: 21rpx;
+  line-height: 1.55;
+}
+
+.panel-tip-dot {
+  width: 8rpx;
+  height: 8rpx;
+  flex-shrink: 0;
+  margin-right: 12rpx;
+  border-radius: 50%;
+  background: #b89558;
+}
+
+/* ============================================================
+   角色形象化区域 / 静心木鱼 / 今日幸运签
+   ============================================================ */
+.role-hero {
+  position: relative;
+  width: 100%;
+  max-width: 600rpx;
+  height: 360rpx;
+  margin-top: 20rpx;
+  overflow: hidden;
+  border: 2rpx solid rgba(226, 196, 140, 0.36);
+  border-radius: 34rpx;
+  background: #14241f;
+  box-shadow: 0 20rpx 46rpx rgba(0, 0, 0, 0.38), 0 0 0 8rpx rgba(226, 196, 140, 0.05);
+}
+
+/* 观音专属：3D 场景大图（观音+供桌+香炉）为主视觉，去边框/底色，保留视差与粒子 */
+.role-hero--portrait {
+  width: 100%;
+  max-width: 640rpx;
+  height: auto;
+  margin-top: 8rpx;
+  border: none;
+  border-radius: 20rpx;
+  background: transparent;
+  box-shadow: 0 18rpx 40rpx rgba(60, 40, 20, 0.28);
+  overflow: hidden;
+}
+
+.role-portrait {
+  display: block;
+  width: 100%;
+  border-radius: 20rpx;
+}
+
+.role-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 观音页：场景底色配合图片暖金调，不用紫色
+   三重类提高特异性，覆盖后定义的 .scene--lotus 紫色渐变 */
+.altar-scene.scene--lotus.scene--guanyin {
+  background: #efe2c4;
+  color: #3a2e1c;
+}
+
+/* 角色名称移到图下方，深棕字适配暖金底 */
+.role-portrait-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 22rpx;
+  text-align: center;
+}
+
+.role-portrait-caption .altar-name {
+  margin-top: 0;
+  color: #4a3618;
+  font-size: 48rpx;
+  letter-spacing: 5rpx;
+  line-height: 1.3;
+  text-shadow: none;
+}
+
+.role-portrait-caption .altar-title {
+  margin-top: 2rpx;
+  color: rgba(74, 54, 24, 0.7);
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  text-shadow: none;
+}
+
+/* 名称与下方描述之间留出呼吸空间 */
+.role-portrait-caption + .role-desc {
+  margin-top: 20rpx;
+}
+
+/* 观音页：动态香炉锚点对齐空供桌中央（炉口 y=74%，桌面 y=78%~82%） */
+.burn-overlay {
+  position: absolute;
+  top: 74%;
+  left: 50%;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ===== 香灰累积状态与清理入口 ===== */
+.ash-status {
+  width: 100%;
+  max-width: 640rpx;
+  margin: 22rpx auto 0;
+  padding: 16rpx 20rpx;
+  border: 1rpx solid rgba(107, 83, 48, 0.24);
+  border-radius: 16rpx;
+  background: rgba(255, 250, 238, 0.82);
+  box-shadow: 0 8rpx 20rpx rgba(24, 18, 8, 0.08);
+}
+
+.ash-status--full {
+  border-color: rgba(164, 67, 46, 0.55);
+  background: #fff3ea;
+}
+
+.ash-status-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ash-status-label {
+  color: #4a3618;
+  font-size: 24rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.ash-status--full .ash-status-label {
+  color: #a4432e;
+}
+
+.ash-status-count {
+  color: #6b5330;
+  font-size: 23rpx;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ash-progress {
+  height: 8rpx;
+  margin-top: 10rpx;
+  overflow: hidden;
+  border-radius: 4rpx;
+  background: rgba(107, 83, 48, 0.14);
+}
+
+.ash-progress-fill {
+  height: 100%;
+  border-radius: 4rpx;
+  background: linear-gradient(90deg, #c9bda9 0%, #8b8071 100%);
+  transition: width 0.5s ease;
+}
+
+.ash-status--full .ash-progress-fill {
+  background: linear-gradient(90deg, #c87a5c 0%, #a4432e 100%);
+}
+
+.ash-status-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12rpx;
+}
+
+.ash-status-hint {
+  flex: 1;
+  min-width: 0;
+  margin-right: 12rpx;
+  color: #8a7b66;
+  font-size: 21rpx;
+  line-height: 1.4;
+}
+
+.ash-status--full .ash-status-hint {
+  color: #a4432e;
+}
+
+.ash-clean-btn {
+  flex-shrink: 0;
+  height: 56rpx;
+  padding: 0 22rpx;
+  border: 1rpx solid rgba(107, 83, 48, 0.4);
+  border-radius: 12rpx;
+  background: rgba(255, 250, 238, 0.96);
+  color: #4a3618;
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 56rpx;
+  text-align: center;
+}
+
+.ash-clean-btn--urgent {
+  border-color: #a4432e;
+  background: #a4432e;
+  color: #fff6e8;
+}
+
+.ash-clean-btn--busy,
+.ash-clean-btn[disabled] {
+  opacity: 0.52;
+}
+
+/* 清理动画：炉内灰与供桌灰被扫走（向右滑出并淡出） */
+.ash--cleaning {
+  animation: ashSweep 0.9s ease-in forwards;
+}
+
+@keyframes ashSweep {
+  0% { transform: translateX(0); opacity: 1; }
+  15% { transform: translateX(-6rpx) rotate(-1deg); }
+  35% { transform: translateX(8rpx) rotate(1deg); }
+  100% { transform: translateX(120rpx); opacity: 0; }
+}
+
+.clean-sweep {
+  position: absolute;
+  top: 20rpx;
+  left: -60rpx;
+  z-index: 8;
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border-right: 8rpx solid rgba(247, 232, 200, 0.85);
+  box-shadow: 0 0 24rpx rgba(247, 232, 200, 0.55);
+  pointer-events: none;
+  animation: cleanSweep 0.9s ease-in-out forwards;
+}
+
+.censer-rig--compact .clean-sweep {
+  top: 8rpx;
+  left: -28rpx;
+  width: 56rpx;
+  height: 56rpx;
+  border-right-width: 4rpx;
+}
+
+@keyframes cleanSweep {
+  0% { transform: translateX(-40rpx) rotate(-18deg) scale(0.7); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { transform: translateX(240rpx) rotate(22deg) scale(1.15); opacity: 0; }
+}
+
+/* 观音场景内文字改深棕，适配暖金底 */
+.scene--guanyin .scene-eyebrow {
+  color: #8a6a3c;
+}
+
+.scene--guanyin .role-desc {
+  color: rgba(58, 46, 28, 0.8);
+}
+
+.scene--guanyin .altar-blessing {
+  color: #6b5330;
+}
+
+.scene--guanyin .altar-bless-line {
+  background: rgba(107, 83, 48, 0.42);
+}
+
+.scene--guanyin .scene-caption {
+  color: rgba(58, 46, 28, 0.68);
+}
+
+.scene--guanyin .scene-glow {
+  display: none;
+}
+
+.role-art-shade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 58%;
+  background: linear-gradient(180deg, rgba(8, 16, 14, 0) 0%, rgba(8, 16, 14, 0.52) 52%, rgba(8, 16, 14, 0.93) 100%);
+}
+
+.role-art-seal {
+  position: absolute;
+  top: 18rpx;
+  left: 18rpx;
+  z-index: 2;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  box-shadow: 0 8rpx 18rpx rgba(0, 0, 0, 0.28);
+}
+
+.role-art-seal::after {
+  top: 5rpx;
+  right: 5rpx;
+  bottom: 5rpx;
+  left: 5rpx;
+  border-radius: 10rpx;
+}
+
+.role-art-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24rpx 24rpx;
+}
+
+.role-art-caption .altar-name {
+  margin-top: 0;
+  color: #fff8ea;
+  font-size: 46rpx;
+  letter-spacing: 4rpx;
+  line-height: 1.25;
+  text-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.55);
+}
+
+.role-art-caption .altar-title {
+  margin-top: 6rpx;
+  color: rgba(255, 244, 222, 0.84);
+  font-size: 23rpx;
+  letter-spacing: 2rpx;
+  text-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.5);
+}
+
+.role-hero--fallback {
+  display: flex;
+  height: 300rpx;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: radial-gradient(ellipse at 50% 28%, #2b4b42 0%, #182e29 55%, #0f1d19 100%);
+}
+
+.role-fallback-aura {
+  position: absolute;
+  top: -110rpx;
+  left: 50%;
+  width: 420rpx;
+  height: 420rpx;
+  margin-left: -210rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(226, 180, 104, 0.32) 0%, rgba(226, 180, 104, 0.06) 48%, rgba(226, 180, 104, 0) 70%);
+}
+
+.role-fallback-emblem {
+  position: relative;
+  z-index: 2;
+  width: 128rpx;
+  height: 128rpx;
+  margin-top: 40rpx;
+  border-radius: 34rpx;
+  font-size: 60rpx;
+  box-shadow: 0 0 0 3rpx rgba(224, 194, 138, 0.34), 0 0 42rpx rgba(214, 176, 110, 0.25), 0 16rpx 30rpx rgba(0, 0, 0, 0.32);
+}
+
+.role-fallback-emblem::after {
+  top: 11rpx;
+  right: 11rpx;
+  bottom: 11rpx;
+  left: 11rpx;
+  border-radius: 22rpx;
+}
+
+.role-art-caption--fallback {
+  padding-bottom: 24rpx;
+}
+
+.role-desc {
+  display: block;
+  max-width: 600rpx;
+  margin-top: 18rpx;
+  color: rgba(247, 240, 226, 0.74);
+  font-size: 24rpx;
+  letter-spacing: 0.5rpx;
+  line-height: 1.68;
+  text-align: center;
+}
+
+/* ========== 静心木鱼 ========== */
+.woodfish-console {
+  margin-top: 34rpx;
+  padding: 28rpx 26rpx 24rpx;
+  border: 2rpx solid rgba(154, 113, 52, 0.22);
+  border-radius: 30rpx;
+  background: linear-gradient(160deg, #fbf4e6 0%, #f5ead5 100%);
+  box-shadow: 0 12rpx 30rpx rgba(97, 72, 32, 0.08);
+}
+
+.woodfish-console--active {
+  border-color: rgba(154, 113, 52, 0.42);
+}
+
+.woodfish-console--idle {
+  border-color: rgba(154, 113, 52, 0.16);
+}
+
+.woodfish-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.woodfish-head-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.woodfish-eyebrow {
+  display: block;
+  color: #a4824d;
+  font-size: 19rpx;
+  font-weight: 600;
+  letter-spacing: 5rpx;
+  line-height: 1.4;
+}
+
+.woodfish-title {
+  display: block;
+  margin-top: 8rpx;
+  color: #28322d;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  line-height: 1.35;
+}
+
+.woodfish-mult {
+  display: flex;
+  min-width: 126rpx;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-left: 18rpx;
+  padding: 14rpx 16rpx 12rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(150deg, #21463e, #17322d);
+  color: #f7e6c1;
+  box-shadow: 0 10rpx 22rpx rgba(23, 50, 45, 0.22);
+}
+
+.woodfish-mult-num {
+  color: #f6d28f;
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.woodfish-mult-label {
+  margin-top: 4rpx;
+  color: rgba(247, 240, 226, 0.7);
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+}
+
+.woodfish-mult--active {
+  background: linear-gradient(150deg, #a77934, #7a5423);
+}
+
+.woodfish-mult--idle {
+  background: linear-gradient(150deg, #6b756f, #4d5953);
+}
+
+.woodfish-next--idle {
+  color: #7d8a83;
+}
+
+.woodfish-stage {
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+}
+
+.woodfish-art {
+  position: relative;
+  width: 186rpx;
+  height: 150rpx;
+  flex-shrink: 0;
+  margin-right: 22rpx;
+}
+
+.woodfish-art--hover {
+  opacity: 0.9;
+}
+
+.woodfish-art--hit {
+  animation: woodfishHit 0.24s ease;
+}
+
+.fish-glow {
+  position: absolute;
+  top: 10rpx;
+  left: 50%;
+  width: 170rpx;
+  height: 130rpx;
+  margin-left: -85rpx;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(214, 162, 84, 0.28) 0%, rgba(214, 162, 84, 0) 70%);
+}
+
+.fish-body {
+  position: absolute;
+  top: 30rpx;
+  left: 24rpx;
+  width: 132rpx;
+  height: 94rpx;
+  overflow: hidden;
+  border-radius: 50% 50% 48% 48% / 58% 58% 42% 42%;
+  background: linear-gradient(160deg, #bd8240 0%, #8d5628 55%, #5e3616 100%);
+  box-shadow: inset 0 6rpx 10rpx rgba(255, 226, 170, 0.32), inset 0 -12rpx 18rpx rgba(0, 0, 0, 0.32), 0 12rpx 18rpx rgba(50, 30, 10, 0.28);
+}
+
+.fish-eye {
+  position: absolute;
+  top: 22rpx;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #f7d38e;
+  box-shadow: 0 0 0 4rpx rgba(71, 40, 16, 0.55);
+}
+
+.fish-eye--l {
+  left: 26rpx;
+}
+
+.fish-eye--r {
+  right: 26rpx;
+}
+
+.fish-groove {
+  position: absolute;
+  top: 46rpx;
+  left: 22rpx;
+  width: 88rpx;
+  height: 22rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #3c220f 0%, #6b411d 100%);
+  box-shadow: inset 0 4rpx 8rpx rgba(0, 0, 0, 0.5);
+  transform: rotate(-2deg);
+}
+
+.fish-mark {
+  position: absolute;
+  top: 8rpx;
+  left: 0;
+  width: 100%;
+  color: rgba(255, 231, 185, 0.72);
+  font-size: 26rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.fish-mouth {
+  position: absolute;
+  right: 12rpx;
+  bottom: 16rpx;
+  width: 18rpx;
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: rgba(40, 20, 8, 0.55);
+}
+
+.fish-base {
+  position: absolute;
+  bottom: 8rpx;
+  left: 50%;
+  width: 112rpx;
+  height: 16rpx;
+  margin-left: -56rpx;
+  border-radius: 50%;
+  background: rgba(40, 24, 10, 0.24);
+}
+
+.fish-mallet {
+  position: absolute;
+  top: 0;
+  right: -2rpx;
+  width: 72rpx;
+  height: 70rpx;
+  transform: rotate(14deg);
+  transform-origin: 85% 85%;
+}
+
+.woodfish-art--hit .fish-mallet {
+  animation: malletStrike 0.24s ease;
+}
+
+.mallet-head {
+  position: absolute;
+  top: 22rpx;
+  left: 0;
+  width: 38rpx;
+  height: 32rpx;
+  border-radius: 12rpx 14rpx 12rpx 14rpx;
+  background: linear-gradient(160deg, #e6bd82 0%, #a57136 100%);
+  box-shadow: inset 0 3rpx 4rpx rgba(255, 240, 210, 0.4), 0 4rpx 8rpx rgba(70, 44, 16, 0.25);
+  transform: rotate(-28deg);
+}
+
+.mallet-handle {
+  position: absolute;
+  top: 42rpx;
+  left: 28rpx;
+  width: 46rpx;
+  height: 9rpx;
+  border-radius: 5rpx;
+  background: #8a5a2d;
+  transform: rotate(42deg);
+  transform-origin: left center;
+}
+
+.fish-ring {
+  position: absolute;
+  top: 52rpx;
+  left: 50%;
+  width: 100rpx;
+  height: 100rpx;
+  margin-left: -50rpx;
+  border: 3rpx solid rgba(201, 152, 80, 0.62);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.woodfish-art--hit .fish-ring--one {
+  animation: fishRing 0.5s ease-out;
+}
+
+.woodfish-art--hit .fish-ring--two {
+  animation: fishRing 0.5s ease-out 0.08s;
+}
+
+.woodfish-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.woodfish-count-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.woodfish-count {
+  color: #8a5a2b;
+  font-size: 56rpx;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.woodfish-count-total {
+  margin-left: 8rpx;
+  color: #9b8b72;
+  font-size: 23rpx;
+}
+
+.woodfish-rule {
+  display: block;
+  margin-top: 8rpx;
+  color: #6d6252;
+  font-size: 22rpx;
+  line-height: 1.55;
+}
+
+.woodfish-next {
+  display: block;
+  margin-top: 6rpx;
+  color: #a07132;
+  font-size: 23rpx;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.woodfish-next--done {
+  color: #4f7a64;
+}
+
+.woodfish-steps {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22rpx;
+}
+
+.wf-step {
+  display: flex;
+  width: 23.5%;
+  flex-direction: column;
+  align-items: center;
+  padding: 10rpx 0 8rpx;
+  border-radius: 14rpx;
+  background: rgba(151, 116, 66, 0.08);
+  opacity: 0.62;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.wf-step--on {
+  background: #efe1c6;
+  opacity: 1;
+}
+
+.wf-step-taps {
+  color: #8d7b62;
+  font-size: 21rpx;
+  line-height: 1.4;
+}
+
+.wf-step-mult {
+  margin-top: 2rpx;
+  color: #9a7d55;
+  font-size: 26rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.wf-step--on .wf-step-taps {
+  color: #7a5a2d;
+}
+
+.wf-step--on .wf-step-mult {
+  color: #b17931;
+}
+
+.woodfish-actions {
+  display: flex;
+  margin-top: 22rpx;
+}
+
+.woodfish-btn {
+  display: flex;
+  height: 84rpx;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.woodfish-btn--primary {
+  flex: 1.2;
+  margin-right: 16rpx;
+  background: linear-gradient(135deg, #244942, #18322d);
+  color: #f8f2e5;
+  box-shadow: 0 10rpx 22rpx rgba(24, 50, 45, 0.2);
+}
+
+.woodfish-btn--soft {
+  flex: 1;
+  border: 2rpx solid rgba(154, 113, 52, 0.2);
+  background: #ece1cd;
+  color: #6d522d;
+}
+
+.woodfish-btn--primary.btn--disabled {
+  background: linear-gradient(135deg, #244942, #18322d) !important;
+  color: #f8f2e5 !important;
+}
+
+.woodfish-btn--soft.btn--disabled {
+  background: #ece1cd !important;
+  color: #6d522d !important;
+}
+
+.woodfish-btn-sub {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
+  opacity: 0.78;
+}
+
+.woodfish-tip {
+  display: block;
+  margin-top: 16rpx;
+  color: #9a8e7b;
+  font-size: 21rpx;
+  line-height: 1.55;
+}
+
+.woodfish-error {
+  display: block;
+  margin-top: 10rpx;
+  color: #a44533;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+@keyframes woodfishHit {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(5rpx) scale(0.965); }
+  70% { transform: translateY(-2rpx) scale(1.015); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes malletStrike {
+  0% { transform: rotate(14deg); }
+  38% { transform: rotate(-26deg); }
+  100% { transform: rotate(14deg); }
+}
+
+@keyframes fishRing {
+  0% { opacity: 0.7; transform: scale(0.55); }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+
+/* ========== 今日幸运签 ========== */
+.fortune-wrap {
+  position: relative;
+  z-index: 6;
+  padding: 12rpx 32rpx calc(64rpx + env(safe-area-inset-bottom));
+  background: #f4efe6;
+}
+
+.fortune-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 18rpx;
+}
+
+.fortune-title {
+  display: block;
+  margin-top: 8rpx;
+  color: #1f2a26;
+  font-size: 42rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  line-height: 1.3;
+}
+
+.fortune-date {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 20rpx;
+  background: #eae1d1;
+  color: #7e6a4e;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+  line-height: 1.5;
+}
+
+.fortune-sub {
+  display: block;
+  margin-top: 12rpx;
+  color: #8d8476;
+  font-size: 23rpx;
+  line-height: 1.65;
+}
+
+.fortune-card {
+  margin-top: 24rpx;
+  padding: 34rpx 30rpx;
+  border: 2rpx solid rgba(83, 67, 45, 0.07);
+  border-radius: 28rpx;
+  background: #fbf8f2;
+  box-shadow: 0 14rpx 36rpx rgba(72, 56, 34, 0.06);
+}
+
+.fortune-card--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56rpx 30rpx;
+  text-align: center;
+}
+
+.fortune-spinner {
+  margin-bottom: 20rpx;
+}
+
+.fortune-loading-text {
+  color: #8d8476;
+  font-size: 24rpx;
+}
+
+.fortune-state-seal {
+  width: 80rpx;
+  height: 80rpx;
+  font-size: 34rpx;
+}
+
+.fortune-state-title {
+  display: block;
+  color: #26302c;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  line-height: 1.35;
+}
+
+.fortune-state-desc {
+  display: block;
+  margin-top: 12rpx;
+  color: #8a8173;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.fortune-retry-btn {
+  width: 240rpx;
+  margin-top: 26rpx;
+}
+
+.fortune-locked {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  background: linear-gradient(135deg, #f7f2e8, #f1e9da);
+}
+
+.fortune-locked--burning {
+  background: linear-gradient(135deg, #f5efe3, #eee5d5);
+}
+
+.fortune-lock-icon {
+  position: relative;
+  width: 88rpx;
+  height: 98rpx;
+  flex-shrink: 0;
+}
+
+.lock-arch {
+  position: absolute;
+  top: 4rpx;
+  left: 22rpx;
+  width: 44rpx;
+  height: 50rpx;
+  border: 8rpx solid #b39a76;
+  border-bottom: 0;
+  border-radius: 26rpx 26rpx 0 0;
+}
+
+.lock-body {
+  position: absolute;
+  bottom: 2rpx;
+  left: 10rpx;
+  width: 68rpx;
+  height: 54rpx;
+  border-radius: 14rpx;
+  background: linear-gradient(160deg, #cbb08a, #a3855e);
+  box-shadow: inset 0 2rpx 4rpx rgba(255, 244, 220, 0.4), 0 6rpx 12rpx rgba(100, 76, 42, 0.2);
+}
+
+.lock-hole {
+  position: absolute;
+  top: 18rpx;
+  left: 28rpx;
+  width: 12rpx;
+  height: 18rpx;
+  border-radius: 6rpx;
+  background: #6e5638;
+}
+
+.fortune-locked-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 20rpx;
+}
+
+.fortune-locked .fortune-state-title {
+  font-size: 30rpx;
+}
+
+.fortune-locked .fortune-state-desc {
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  line-height: 1.65;
+}
+
+.fortune-state-chip {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-left: 12rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 18rpx;
+  font-size: 21rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.fortune-state-chip--locked {
+  background: #e9dfcf;
+  color: #8d7758;
+}
+
+.fortune-draw-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 36rpx 30rpx 30rpx;
+  border: 2rpx solid rgba(184, 149, 88, 0.24);
+  border-radius: 30rpx;
+  background: radial-gradient(ellipse at 50% 0%, #fdf6e8 0%, #fbf4e7 46%, #f6eddc 100%);
+  box-shadow: 0 16rpx 38rpx rgba(97, 72, 32, 0.1);
+  text-align: center;
+}
+
+.fortune-tube {
+  position: relative;
+  width: 150rpx;
+  height: 206rpx;
+  margin-bottom: 18rpx;
+}
+
+.tube-body {
+  position: absolute;
+  bottom: 0;
+  left: 20rpx;
+  display: flex;
+  width: 110rpx;
+  height: 152rpx;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 20rpx;
+  border-radius: 18rpx 18rpx 26rpx 26rpx;
+  background: linear-gradient(90deg, #7f3f2c 0%, #b85a3f 42%, #8f4630 100%);
+  box-shadow: inset 8rpx 0 14rpx rgba(255, 205, 160, 0.22), inset -10rpx 0 18rpx rgba(40, 14, 8, 0.28), 0 12rpx 20rpx rgba(70, 36, 18, 0.24);
+}
+
+.tube-glyph {
+  color: #ffe2ad;
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 2rpx 4rpx rgba(50, 20, 8, 0.5);
+}
+
+.tube-lip {
+  position: absolute;
+  bottom: 140rpx;
+  left: 12rpx;
+  z-index: 2;
+  width: 126rpx;
+  height: 26rpx;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e7bd7d, #a55a35);
+  box-shadow: 0 4rpx 8rpx rgba(45, 20, 8, 0.3);
+}
+
+.tube-stick {
+  position: absolute;
+  bottom: 152rpx;
+  z-index: 1;
+  width: 10rpx;
+  border-radius: 5rpx 5rpx 2rpx 2rpx;
+  background: linear-gradient(180deg, #f1d39e, #b8814a);
+  box-shadow: 0 2rpx 4rpx rgba(60, 30, 10, 0.2);
+}
+
+.tube-stick--1 {
+  left: 48rpx;
+  height: 56rpx;
+  transform: rotate(-7deg);
+  transform-origin: bottom center;
+}
+
+.tube-stick--2 {
+  left: 64rpx;
+  height: 68rpx;
+  transform: rotate(-2deg);
+}
+
+.tube-stick--3 {
+  left: 80rpx;
+  height: 60rpx;
+  transform: rotate(4deg);
+  transform-origin: bottom center;
+}
+
+.tube-stick--4 {
+  left: 94rpx;
+  height: 52rpx;
+  transform: rotate(10deg);
+  transform-origin: bottom center;
+}
+
+.fortune-ready-title {
+  display: block;
+  color: #2a332f;
+  font-size: 32rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  line-height: 1.4;
+}
+
+.fortune-ready-desc {
+  display: block;
+  margin-top: 10rpx;
+  color: #8a8173;
+  font-size: 24rpx;
+  line-height: 1.65;
+}
+
+.fortune-action-btn {
+  width: 360rpx;
+  margin: 26rpx auto 0;
+}
+
+.fortune-direction-hint {
+  display: block;
+  margin-top: 14rpx;
+  color: #8a8173;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.fortune-directions {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 24rpx;
+}
+
+.fortune-direction {
+  position: relative;
+  display: flex;
+  min-width: 150rpx;
+  height: 72rpx;
+  align-items: center;
+  justify-content: center;
+  margin: 0 10rpx 14rpx;
+  padding: 0 22rpx;
+  border: 2rpx solid rgba(154, 113, 52, 0.24);
+  border-radius: 36rpx;
+  background: #f8f1e4;
+  color: #7b6a52;
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.fortune-direction--active {
+  border-color: #b17931;
+  background: linear-gradient(135deg, #c3944d, #9a6a2d);
+  color: #fff8e8;
+  box-shadow: 0 8rpx 18rpx rgba(120, 82, 30, 0.2);
+}
+
+.fortune-direction-label {
+  line-height: 1.4;
+}
+
+.fortune-direction-check {
+  margin-left: 8rpx;
+  font-size: 24rpx;
+}
+
+.fortune-footnote {
+  display: block;
+  margin-top: 16rpx;
+  color: #a19787;
+  font-size: 21rpx;
+  line-height: 1.5;
+}
+
+.fortune-error {
+  display: block;
+  margin-top: 14rpx;
+  color: #a44533;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.fortune-result {
+  margin-top: 24rpx;
+  padding: 30rpx 28rpx 28rpx;
+  border: 2rpx solid rgba(184, 149, 88, 0.28);
+  border-radius: 30rpx;
+  background: linear-gradient(180deg, #fdf8ee 0%, #fbf5e9 100%);
+  box-shadow: 0 16rpx 38rpx rgba(97, 72, 32, 0.1);
+}
+
+.fortune-result--claimed {
+  border-color: rgba(104, 126, 98, 0.3);
+}
+
+.fortune-result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fortune-level-badge {
+  display: flex;
+  align-items: baseline;
+  padding: 8rpx 20rpx 8rpx 18rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(135deg, #a93127, #7f1f19);
+  color: #ffefd0;
+  box-shadow: 0 8rpx 18rpx rgba(127, 31, 25, 0.2);
+}
+
+.fortune-level {
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  line-height: 1.25;
+}
+
+.fortune-level-title {
+  margin-left: 14rpx;
+  padding-left: 14rpx;
+  border-left: 2rpx solid rgba(255, 239, 208, 0.35);
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  line-height: 1.4;
+}
+
+.fortune-claim-chip {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin-left: 14rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 22rpx;
+  background: #f4e4c8;
+  color: #95662a;
+  font-size: 23rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fortune-chip-dot {
+  width: 10rpx;
+  height: 10rpx;
+  margin-right: 8rpx;
+  border-radius: 50%;
+  background: #c88a3a;
+}
+
+.fortune-claim-chip--claimed {
+  background: #e8efe2;
+  color: #4f7458;
+}
+
+.fortune-claim-chip--claimed .fortune-chip-dot {
+  background: #5d8a68;
+}
+
+.fortune-deity-line {
+  display: block;
+  margin-top: 16rpx;
+  color: #9a8d78;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.fortune-poem {
+  margin-top: 22rpx;
+  padding: 28rpx 12rpx 24rpx;
+  border-top: 2rpx solid rgba(151, 116, 66, 0.14);
+  border-bottom: 2rpx solid rgba(151, 116, 66, 0.14);
+  background: radial-gradient(ellipse at 50% 50%, rgba(239, 226, 201, 0.45) 0%, rgba(239, 226, 201, 0) 70%);
+  text-align: center;
+}
+
+.fortune-poem-line {
+  display: block;
+  color: #29332e;
+  font-size: 33rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  line-height: 1.9;
+}
+
+.fortune-interp {
+  margin-top: 22rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 20rpx;
+  background: #f4ecdd;
+}
+
+.fortune-interp-head {
+  display: flex;
+  align-items: center;
+}
+
+.fortune-interp-dot {
+  width: 8rpx;
+  height: 8rpx;
+  margin-right: 10rpx;
+  border-radius: 50%;
+  background: #b68a4a;
+}
+
+.fortune-interp-label {
+  color: #8a6531;
+  font-size: 23rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.fortune-interp-text {
+  display: block;
+  margin-top: 10rpx;
+  color: #4a514b;
+  font-size: 26rpx;
+  line-height: 1.75;
+}
+
+.fortune-advice-text {
+  display: block;
+  margin-top: 10rpx;
+  color: #8a7b66;
+  font-size: 23rpx;
+  line-height: 1.65;
+}
+
+.fortune-lucky-row {
+  display: flex;
+  margin-top: 20rpx;
+}
+
+.fortune-lucky-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 12rpx;
+  padding: 14rpx 6rpx;
+  border-radius: 18rpx;
+  background: rgba(255, 252, 246, 0.72);
+}
+
+.fortune-lucky-item:first-child {
+  margin-left: 0;
+}
+
+.lucky-color-dot {
+  width: 32rpx;
+  height: 32rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2rpx rgba(120, 98, 66, 0.16);
+}
+
+.lucky-num,
+.lucky-dir {
+  color: #8a5a2b;
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.lucky-value {
+  margin-top: 4rpx;
+  color: #5b544a;
+  font-size: 25rpx;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.lucky-label {
+  margin-top: 6rpx;
+  color: #9e9382;
+  font-size: 20rpx;
+  line-height: 1.3;
+}
+
+.fortune-claimed-note {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 20rpx;
+  background: #edf2e8;
+}
+
+.fortune-claimed-check {
+  display: flex;
+  width: 48rpx;
+  height: 48rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #5d8a68;
+  color: #f7f3e8;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.fortune-claimed-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+}
+
+.fortune-claimed-title {
+  display: block;
+  color: #3e5b46;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fortune-claimed-desc {
+  display: block;
+  margin-top: 4rpx;
+  color: #7f927f;
+  font-size: 21rpx;
+  line-height: 1.5;
+}
+
+.fortune-section {
+  position: relative;
+}
+
+/* 每个角色专属的香炉场景底色（与角色插画主题呼应） */
+.altar-scene.scene--amber {
+  background: radial-gradient(ellipse at 50% 26%, #52381f 0%, #2f2216 44%, #140f0b 100%);
+}
+
+.altar-scene.scene--jade {
+  background: radial-gradient(ellipse at 50% 26%, #2d5a4c 0%, #1a352f 44%, #0b1916 100%);
+}
+
+.altar-scene.scene--lotus {
+  background: radial-gradient(ellipse at 50% 26%, #4a2f5a 0%, #2b1d36 44%, #100b16 100%);
+}
+
+.altar-scene.scene--crimson {
+  background: radial-gradient(ellipse at 50% 26%, #5a241c 0%, #321512 44%, #150908 100%);
+}
+
+.altar-scene.scene--ocean {
+  background: radial-gradient(ellipse at 50% 26%, #234b68 0%, #142e43 44%, #08131e 100%);
+}
+
+.altar-scene.scene--earth {
+  background: radial-gradient(ellipse at 50% 26%, #4f4a2a 0%, #2e2d1b 44%, #14130b 100%);
+}
+
+.altar-scene.scene--ink {
+  background: radial-gradient(ellipse at 50% 28%, #2a473f 0%, #182e28 44%, #0d1a17 100%);
+}
+
+/* ========== 3D 视差场景：背景层 / 角色层 / 香炉层，随手指倾斜产生纵深 ========== */
+.altar-scene {
+  perspective: 1400rpx;
+}
+
+.scene-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.34s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
+.scene-layer {
+  backface-visibility: hidden;
+}
+
+.scene-layer--back {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  transform: translateZ(-200rpx) scale(1.2);
+  pointer-events: none;
+}
+
+.scene-layer--head {
+  position: relative;
+  z-index: 3;
+  transform: translateZ(0);
+}
+
+.scene-layer--stage {
+  position: relative;
+  z-index: 3;
+  transform: translateZ(110rpx);
+}
+
+/* 角色专属粒子与环境光效画布 */
+.fx-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 祈愿弹窗打开时隐藏粒子画布，避免原生 canvas 图层盖在弹窗上 */
+.fx-canvas--hidden {
+  opacity: 0;
+}
+
+/* ========== 香炉左右两侧入口 ========== */
+.side-dock {
+  position: absolute;
+  right: 0;
+  bottom: 176rpx;
+  left: 0;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20rpx;
+  pointer-events: none;
+}
+
+.side-entry {
+  display: flex;
+  width: 126rpx;
+  flex-direction: column;
+  align-items: center;
+  padding: 14rpx 6rpx 12rpx;
+  border: 1rpx solid rgba(226, 196, 140, 0.28);
+  border-radius: 26rpx;
+  background: rgba(10, 20, 17, 0.58);
+  pointer-events: auto;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+}
+
+.side-entry--on {
+  border-color: rgba(240, 208, 140, 0.92);
+  background: rgba(26, 46, 40, 0.84);
+  box-shadow: 0 0 28rpx rgba(226, 180, 104, 0.38);
+  transform: translateY(-6rpx);
+}
+
+.side-entry-icon {
+  display: flex;
+  width: 68rpx;
+  height: 68rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgba(240, 208, 140, 0.32), rgba(240, 208, 140, 0.06));
+}
+
+.side-entry-label {
+  margin-top: 8rpx;
+  color: #f6efe1;
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+}
+
+.side-entry-state {
+  margin-top: 2rpx;
+  color: rgba(240, 208, 140, 0.92);
+  font-size: 20rpx;
+}
+
+/* 迷你木鱼图标 */
+.mini-fish {
+  position: relative;
+  width: 44rpx;
+  height: 30rpx;
+  border-radius: 22rpx 22rpx 12rpx 12rpx;
+  background: linear-gradient(180deg, #c79a55 0%, #8a5f2a 100%);
+  box-shadow: inset 0 -4rpx 0 rgba(0, 0, 0, 0.22);
+}
+
+.mini-fish-eye {
+  position: absolute;
+  top: 9rpx;
+  right: 8rpx;
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  background: #2a1a0a;
+}
+
+.mini-fish--lg {
+  transform: scale(1.7);
+}
+
+/* 迷你签筒图标 */
+.mini-tube {
+  position: relative;
+  width: 32rpx;
+  height: 46rpx;
+}
+
+.mini-tube::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 30rpx;
+  border-radius: 6rpx 6rpx 10rpx 10rpx;
+  background: linear-gradient(180deg, #b9884a 0%, #7a5225 100%);
+}
+
+.mini-tube-stick {
+  position: absolute;
+  bottom: 22rpx;
+  width: 4rpx;
+  height: 22rpx;
+  border-radius: 2rpx;
+  background: #f1e2c2;
+}
+
+.mini-tube-stick:nth-child(1) {
+  left: 4rpx;
+  transform: rotate(-12deg);
+}
+
+.mini-tube-stick:nth-child(2) {
+  left: 14rpx;
+}
+
+.mini-tube-stick:nth-child(3) {
+  left: 24rpx;
+  transform: rotate(12deg);
+}
+
+/* ========== 左右滑动互动面板 ========== */
+.side-panel {
+  padding: 20rpx 24rpx 48rpx;
+}
+
+.side-tabs {
+  display: flex;
+  align-items: stretch;
+  padding: 8rpx;
+  border-radius: 26rpx;
+  background: #ece3d2;
+  box-shadow: inset 0 2rpx 6rpx rgba(60, 45, 20, 0.08);
+}
+
+.side-tab {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 14rpx 0 12rpx;
+  border-radius: 20rpx;
+  transition: background 0.24s ease, box-shadow 0.24s ease;
+}
+
+.side-tab--on {
+  background: linear-gradient(180deg, #24443d 0%, #172d28 100%);
+  box-shadow: 0 8rpx 20rpx rgba(20, 40, 35, 0.25);
+}
+
+.side-tab-name {
+  color: #5a5145;
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.side-tab--on .side-tab-name {
+  color: #f6efe1;
+}
+
+.side-tab-state {
+  margin-top: 4rpx;
+  color: #9a8f7d;
+  font-size: 20rpx;
+}
+
+.side-tab--on .side-tab-state {
+  color: rgba(240, 208, 140, 0.95);
+}
+
+.side-tab-sep {
+  width: 1rpx;
+  margin: 12rpx 0;
+  background: rgba(120, 100, 60, 0.18);
+}
+
+.side-swiper {
+  margin-top: 20rpx;
+  transition: height 0.28s ease;
+}
+
+.side-content {
+  min-height: 360rpx;
+}
+
+.side-slide {
+  height: 100%;
+  overflow: hidden;
+}
+
+.side-scroll {
+  height: 100%;
+}
+
+/* 面板内占位（未燃烧 / 自定义对象） */
+.side-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 90rpx 40rpx 60rpx;
+  text-align: center;
+}
+
+.side-empty-icon {
+  display: flex;
+  width: 132rpx;
+  height: 132rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgba(199, 154, 85, 0.22), rgba(199, 154, 85, 0.04));
+}
+
+.side-empty-seal {
+  width: 108rpx;
+  height: 108rpx;
+  border: 2rpx solid rgba(154, 113, 52, 0.3);
+  background: rgba(154, 113, 52, 0.08);
+  color: #8a6a34;
+  font-size: 44rpx;
+}
+
+.side-empty-title {
+  margin-top: 28rpx;
+  color: #2b3d38;
+  font-size: 34rpx;
+  letter-spacing: 1rpx;
+}
+
+.side-empty-desc {
+  max-width: 520rpx;
+  margin-top: 14rpx;
+  color: #7b7161;
+  font-size: 25rpx;
+  line-height: 1.72;
+}
+
+/* 面板内的木鱼 / 求签容器适配滚动区 */
+.side-scroll .woodfish-console {
+  margin-top: 0;
+}
+
+.side-scroll .fortune-wrap {
+  padding: 0 0 24rpx;
+  background: transparent;
+}
+
+.side-entry--left {
+  margin-right: auto;
+}
+
+.side-entry--right {
+  margin-left: auto;
+}
+
+.side-entry-icon--fish {
+  background: radial-gradient(circle at 50% 35%, rgba(214, 160, 88, 0.34), rgba(214, 160, 88, 0.06));
+}
+
+.side-entry-icon--tube {
+  background: radial-gradient(circle at 50% 35%, rgba(190, 214, 200, 0.3), rgba(190, 214, 200, 0.05));
+}

@@ -1,0 +1,64 @@
+server:
+  port: ${PORT:3000}
+  error:
+    include-message: never
+
+spring:
+  application:
+    name: shangxiang-server
+  # 支持读取 server/.env（可选，properties 语法：KEY=VALUE）
+  config:
+    import: optional:file:./.env[.properties]
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:shangxiang}?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&createDatabaseIfNotExist=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: ${DB_CONNECTION_LIMIT:10}
+      minimum-idle: 1
+      connection-timeout: 5000
+      pool-name: shangxiang-hikari
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+  jackson:
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  # 一炷清香的真实燃烧时长（秒）；默认 1800 秒 = 30 分钟
+  incense-burn-seconds: ${INCENSE_BURN_SECONDS:1800}
+  db:
+    # 仅 `--app.db.init=true` 初始化命令时生效
+    init: false
+  sms:
+    # 短信通道：log（把验证码写入服务端日志）/ http（自建短信网关）
+    provider: ${SMS_PROVIDER:log}
+    # http 通道的网关地址（provider=http 时必填）
+    http-endpoint: ${SMS_HTTP_ENDPOINT:}
+    # http 通道的 Bearer 鉴权令牌
+    http-token: ${SMS_HTTP_TOKEN:}
+    # 开发/体验环境把验证码直接回传前端，便于无短信通道时自测；生产环境务必保持 false
+    expose-code: ${SMS_EXPOSE_CODE:false}
+    code-length: ${SMS_CODE_LENGTH:6}
+    code-ttl-seconds: ${SMS_CODE_TTL_SECONDS:300}
+    resend-interval-seconds: ${SMS_RESEND_INTERVAL_SECONDS:60}
+    daily-limit-per-phone: ${SMS_DAILY_LIMIT:10}
+  auth:
+    # 登录令牌有效期（天）
+    token-ttl-days: ${AUTH_TOKEN_TTL_DAYS:30}
+  wx:
+    # 小程序 AppID / AppSecret（AppSecret 只保存在服务端）
+    appid: ${WX_APPID:}
+    secret: ${WX_SECRET:}
+    # 测试模式：跳过微信接口换取 openid
+    mock: ${WX_MOCK:false}
+
+logging:
+  level:
+    root: INFO
+    com.yunshangxiang: INFO

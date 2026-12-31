@@ -1,0 +1,28 @@
+# ---------- 依赖与构建产物 ----------
+node_modules/
+target/
+*.class
+*.jar
+
+# ---------- 本地环境与密钥（示例文件保留） ----------
+.env
+.env.*
+!.env.example
+
+# ---------- 本地工具数据与工作区记录（含凭据/会话日志，禁止入库） ----------
+.workbuddy/
+*.miora
+*.genie
+
+# ---------- 日志与系统文件 ----------
+*.log
+.DS_Store
+Thumbs.db
+
+# ---------- 大体积本地备份与调试截图 ----------
+assets-backup/
+devtools-shots/
+
+# ---------- 小程序私有配置 / 后台上传目录 ----------
+project.private.config.json
+admin-server/uploadPath/

@@ -1,0 +1,185 @@
+<view class="page-custom">
+  <!-- 加载/错误态 -->
+  <view class="page-pad" wx:if="{{pageState === 'loading'}}">
+    <view class="state-box custom-state">
+      <view class="spinner"></view>
+      <text class="state-title">正在加载对象信息</text>
+      <text class="state-desc">请稍候，马上就好。</text>
+    </view>
+  </view>
+
+  <view class="page-pad" wx:elif="{{pageState === 'error'}}">
+    <view class="card state-box custom-state">
+      <view class="state-seal">缓</view>
+      <text class="state-title">未能打开这个祭拜对象</text>
+      <text class="state-desc">{{loadError}}</text>
+      <button class="btn btn--primary btn--sm state-btn" hover-class="btn-hover" bindtap="onRetryLoad">重新加载</button>
+      <view class="state-text-link" bindtap="onBackToList">返回对象列表</view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="custom-head">
+      <text class="eyebrow">{{mode === 'edit' ? 'EDIT MEMORIAL' : 'A PLACE TO REMEMBER'}}</text>
+      <text class="custom-title serif">{{mode === 'edit' ? '完善这份纪念' : '为思念，留一处位置'}}</text>
+      <text class="custom-desc">{{mode === 'edit' ? '修改后将同步更新对象信息，已保存的祭拜记录不受影响。' : '写下您想祭拜的亲友信息，保存后便可随时为他（她）点一炷清香。'}}</text>
+    </view>
+
+    <view class="page-pad custom-body">
+      <!-- 纪念牌预览 -->
+      <view class="preview-card">
+        <view class="preview-glow"></view>
+        <text class="preview-label">纪 念 牌 预 览</text>
+        <view class="preview-main">
+          <view class="emblem emblem--ink preview-emblem">{{previewEmblem}}</view>
+          <view class="preview-info">
+            <view class="preview-name-row">
+              <text class="preview-name serif {{previewNameFilled ? '' : 'preview-placeholder'}}">{{previewName}}</text>
+              <text class="preview-rel {{previewTitleFilled ? '' : 'preview-placeholder'}}">{{previewTitle}}</text>
+            </view>
+            <text class="preview-years {{previewYearsFilled ? '' : 'preview-placeholder'}}">{{previewYears}}</text>
+          </view>
+        </view>
+        <view class="preview-foot">
+          <view class="preview-line"></view>
+          <text class="preview-note">诚心所念，皆在心上</text>
+          <view class="preview-line"></view>
+        </view>
+      </view>
+
+      <!-- 表单 -->
+      <view class="form-card card">
+        <view class="form-section-title">
+          <text class="form-section-text serif">纪念信息</text>
+          <text class="form-section-hint">带「必填」的项目请如实填写</text>
+        </view>
+
+        <!-- 姓名 -->
+        <view class="field">
+          <view class="field-head">
+            <text class="field-label">姓名或称呼</text>
+            <text class="field-required">必填</text>
+          </view>
+          <view class="input-wrap {{errors.name ? 'input-wrap--error' : ''}}">
+            <input
+              class="field-input"
+              value="{{name}}"
+              bindinput="onNameInput"
+              placeholder="如：张怀德 / 外公"
+              placeholder-class="field-placeholder"
+              maxlength="20"
+              cursor-spacing="24"
+            />
+          </view>
+          <text class="field-error" wx:if="{{errors.name}}">{{errors.name}}</text>
+        </view>
+
+        <!-- 关系 -->
+        <view class="field">
+          <view class="field-head">
+            <text class="field-label">与您的关系</text>
+            <text class="field-required">必填</text>
+          </view>
+          <view class="relation-grid">
+            <view
+              class="relation-chip {{relation === item ? 'relation-chip--active' : ''}}"
+              wx:for="{{relations}}"
+              wx:key="*this"
+              data-value="{{item}}"
+              bindtap="onRelationTap"
+              hover-class="tap-hover"
+            >{{item}}</view>
+          </view>
+          <text class="field-error" wx:if="{{errors.relation}}">{{errors.relation}}</text>
+        </view>
+
+        <!-- 生卒年份 -->
+        <view class="field">
+          <view class="field-head">
+            <text class="field-label">生卒年份</text>
+            <text class="field-optional">选填</text>
+          </view>
+          <view class="year-row">
+            <view class="year-col">
+              <view class="input-wrap {{errors.birthYear ? 'input-wrap--error' : ''}}">
+                <input
+                  class="field-input year-input"
+                  type="number"
+                  value="{{birthYear}}"
+                  bindinput="onBirthInput"
+                  placeholder="出生年份，如 1932"
+                  placeholder-class="field-placeholder"
+                  maxlength="4"
+                  cursor-spacing="24"
+                />
+              </view>
+              <text class="field-error" wx:if="{{errors.birthYear}}">{{errors.birthYear}}</text>
+            </view>
+            <text class="year-sep">—</text>
+            <view class="year-col">
+              <view class="input-wrap {{errors.deathYear ? 'input-wrap--error' : ''}}">
+                <input
+                  class="field-input year-input"
+                  type="number"
+                  value="{{deathYear}}"
+                  bindinput="onDeathInput"
+                  placeholder="逝世年份，如 2010"
+                  placeholder-class="field-placeholder"
+                  maxlength="4"
+                  cursor-spacing="24"
+                />
+              </view>
+              <text class="field-error" wx:if="{{errors.deathYear}}">{{errors.deathYear}}</text>
+            </view>
+          </view>
+          <text class="field-hint">仅用于纪念展示，可只填写其中一项</text>
+        </view>
+
+        <!-- 生平短句 -->
+        <view class="field field--last">
+          <view class="field-head">
+            <text class="field-label">生平短句</text>
+            <text class="field-optional">选填</text>
+          </view>
+          <view class="textarea-wrap {{errors.note ? 'textarea-wrap--error' : ''}}">
+            <textarea
+              class="field-textarea"
+              value="{{note}}"
+              bindinput="onNoteInput"
+              placeholder="写下一句想记住的话，如：一生勤俭，待人温和。"
+              placeholder-class="field-placeholder"
+              maxlength="120"
+              show-confirm-bar="{{false}}"
+              cursor-spacing="24"
+            />
+            <text class="textarea-count">{{noteLength}}/120</text>
+          </view>
+          <text class="field-error" wx:if="{{errors.note}}">{{errors.note}}</text>
+        </view>
+      </view>
+
+      <text class="form-footnote">对象信息保存在服务器 MySQL 数据库中，仅与当前设备标识关联。</text>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="submit-bar">
+      <view class="submit-error" wx:if="{{formError}}">{{formError}}</view>
+      <view class="submit-actions">
+        <button
+          class="btn btn--ghost submit-btn submit-btn--secondary {{submitting ? 'btn--disabled' : ''}}"
+          hover-class="btn-hover"
+          data-action="save"
+          bindtap="onSave"
+          disabled="{{submitting}}"
+        >{{submitting && submitAction === 'save' ? '保存中…' : '仅保存'}}</button>
+        <button
+          class="btn btn--primary submit-btn submit-btn--primary {{submitting ? 'btn--disabled' : ''}}"
+          hover-class="btn-hover"
+          data-action="altar"
+          bindtap="onSave"
+          disabled="{{submitting}}"
+        >{{submitting && submitAction === 'altar' ? '正在前往…' : '保存并去敬香'}}</button>
+      </view>
+    </view>
+  </block>
+</view>

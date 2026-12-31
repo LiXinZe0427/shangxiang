@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.XiangDeityMapper">
+
+    <resultMap type="XiangDeity" id="XiangDeityResult">
+        <id     property="id"          column="id"           />
+        <result property="slug"        column="slug"         />
+        <result property="name"        column="name"         />
+        <result property="title"       column="title"        />
+        <result property="description" column="description"  />
+        <result property="blessing"    column="blessing"     />
+        <result property="category"    column="category"     />
+        <result property="emblem"      column="emblem"       />
+        <result property="theme"       column="theme"        />
+        <result property="tags"        column="tags"         />
+        <result property="sortOrder"   column="sort_order"   />
+        <result property="isActive"    column="is_active"    />
+        <result property="createTime"  column="created_at"   />
+        <result property="updateTime"  column="updated_at"   />
+    </resultMap>
+
+    <sql id="selectXiangDeityVo">
+        select id, slug, name, title, description, blessing, category, emblem, theme, tags,
+               sort_order, is_active, created_at, updated_at
+        from deities
+    </sql>
+
+    <select id="selectXiangDeityList" parameterType="XiangDeity" resultMap="XiangDeityResult">
+        <include refid="selectXiangDeityVo"/>
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="slug != null and slug != ''">
+                and slug like concat('%', #{slug}, '%')
+            </if>
+            <if test="category != null and category != ''">
+                and category = #{category}
+            </if>
+            <if test="isActive != null">
+                and is_active = #{isActive}
+            </if>
+        </where>
+        order by sort_order asc, id asc
+    </select>
+
+    <select id="selectXiangDeityById" parameterType="Long" resultMap="XiangDeityResult">
+        <include refid="selectXiangDeityVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="countSlug" resultType="int">
+        select count(1) from deities
+        where slug = #{slug}
+        <if test="excludeId != null">
+            and id != #{excludeId}
+        </if>
+    </select>
+
+    <insert id="insertXiangDeity" parameterType="XiangDeity" useGeneratedKeys="true" keyProperty="id">
+        insert into deities (slug, name, title, description, blessing, category, emblem, theme, tags, sort_order, is_active)
+        values (#{slug}, #{name}, #{title}, #{description}, #{blessing}, #{category}, #{emblem}, #{theme}, #{tags}, #{sortOrder}, #{isActive})
+    </insert>
+
+    <update id="updateXiangDeity" parameterType="XiangDeity">
+        update deities
+        set slug = #{slug},
+            name = #{name},
+            title = #{title},
+            description = #{description},
+            blessing = #{blessing},
+            category = #{category},
+            emblem = #{emblem},
+            theme = #{theme},
+            tags = #{tags},
+            sort_order = #{sortOrder},
+            is_active = #{isActive},
+            updated_at = sysdate(3)
+        where id = #{id}
+    </update>
+
+    <delete id="deleteXiangDeityByIds">
+        delete from deities where id in
+        <foreach collection="array" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="countOfferingRefs" parameterType="Long" resultType="int">
+        select count(1) from offerings where deity_id = #{id}
+    </select>
+
+    <select id="countFortuneRefs" parameterType="Long" resultType="int">
+        select count(1) from daily_fortunes where deity_id = #{id}
+    </select>
+</mapper>
