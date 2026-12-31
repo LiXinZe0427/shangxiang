@@ -210,6 +210,8 @@ function rawRequest(route) {
       header.Authorization = 'Bearer ' + token;
     }
     if (isCloudEnabled()) {
+      // 云托管要求通过 X-WX-SERVICE 指定目标服务名，平台随后注入 X-WX-OPENID 等请求头
+      header['X-WX-SERVICE'] = config.CLOUD_SERVICE_NAME;
       wx.cloud.callContainer({
         config: { env: config.CLOUD_ENV_ID },
         path: buildCloudPath(route),

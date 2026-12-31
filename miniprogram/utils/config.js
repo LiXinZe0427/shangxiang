@@ -14,7 +14,7 @@ module.exports = (function () {
 
   // 微信云托管（免域名、免备案）：填写环境 ID 与服务名后，小程序改用 callContainer 调用；
   // 留空则继续走 wx.request（需已备案 HTTPS 域名）。
-  const CLOUD_ENV_ID = '';
+  const CLOUD_ENV_ID = 'shangxiang-api-d3gtzczxw592b96fa';
   const CLOUD_SERVICE_NAME = 'shangxiang-api';
   // 正式 / 体验版接口域名：待替换为已备案的 HTTPS 域名，替换后即可提审。
   const PROD_API_BASE_URL = 'https://api.xiangyunzhu.example.com/api';

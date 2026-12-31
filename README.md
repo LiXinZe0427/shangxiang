@@ -606,9 +606,9 @@ node scripts/test-pages.mjs
 
 因 ICP 备案尚未通过，而微信 `wx.request` 的 request 合法域名**强制要求已备案 + HTTPS**，改走**微信云托管（CloudBase Run）**：官方文档明确「小程序/公众号可使用 CallContainer，无需域名，因此不需要在 mp 管理后台配置服务器域名，从而一开始就无需申请域名，也无需备案」，且微信会在请求头注入 `X-WX-OPENID`，后端可直接取 openid 建号。
 
-- **前端双通道**：`utils/config.js` 新增 `CLOUD_ENV_ID` / `CLOUD_SERVICE_NAME`；`utils/api.js` 在配置了云环境且运行时支持 `wx.cloud.callContainer` 时自动改走云托管通道（路径映射为 `/api/...`，GET 参数转 query），否则保持原有 `wx.request` 行为（开发版仍走自建服务器，便于灰度对比）。登录统一入口 `api.loginByWeixin()`：云托管通道不传 code（后端读请求头 openid），普通环境仍走 `wx.login` + `jscode2session`。
+- **前端云托管通道已启用**：`utils/config.js` 的 `CLOUD_ENV_ID = 'shangxiang-api-d3gtzczxw592b96fa'`、`CLOUD_SERVICE_NAME = 'shangxiang-api'`；`app.js` 在 `onLaunch` 中调用 `wx.cloud.init({ env: CLOUD_ENV_ID })`；`utils/api.js` 走 `wx.cloud.callContainer` 时附带 `X-WX-SERVICE: shangxiang-api` 请求头，路径映射为 `/api/...`，GET 参数转 query（云环境 ID 留空时自动回退 `wx.request`）。登录统一入口 `api.loginByWeixin()`：云托管通道不传 code（后端读请求头 openid），普通环境仍走 `wx.login` + `jscode2session`。
 - **后端**：`POST /api/auth/wx-login` 支持两种取 openid 的方式——请求体 `code`（`jscode2session`）或请求头 `X-WX-OPENID`（云托管注入）；两者都缺失才报错。
-- **部署资产**：`deploy/cloudrun/` 提供 `Dockerfile`（`eclipse-temurin:8-jre`，监听 `PORT`，Spring Boot 通过 `server.port=${PORT:3000}` 自动跟随）、`build.sh`（拷贝 jar）与 `README.md`（完整控制台步骤、环境变量清单、上线检查表、安全提醒）。
+- **部署资产**：仓库根目录 `Dockerfile` 为多阶段构建（`maven:3.9-eclipse-temurin-8` 编译 → `eclipse-temurin:8-jre` 运行，监听 `PORT`，默认 80），供云托管代码部署直接使用；`deploy/cloudrun/` 另含 `Dockerfile`、`build.sh`（拷贝预构建 jar）与 `README.md`（控制台步骤、环境变量清单、上线检查表、安全提醒）。
 - **服务器**：沿用现有 MySQL。轻量云 `docker-compose.yml` 已将 3306 暴露到宿主机，并新建**专用账号** `sx_app`（仅授权 `shangxiang.*`，非 root），密码保存在服务器 `.env` 的 `CLOUD_DB_PASSWORD`；`miniprogram/utils/config.js` 填入云环境 ID 后即可切换通道，无需在微信后台配置任何服务器域名。
 
 验证：后端 JUnit 15/15；客户端数据层 23/23；页面流程演示 24/24、真实 MySQL 后端 23/23；静态校验 7 页 0 错 0 警；开发者工具真机预览编译通过（主包 685KB）；线上实测带 `X-WX-OPENID` 头的免登请求成功建号并签发令牌（令牌访问业务接口 200）。
