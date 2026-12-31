@@ -56,7 +56,9 @@ docker push ccr.ccs.tencentyun.com/<你的命名空间>/shangxiang-server:1.0.0
 
 ### 方式 B：云托管「代码部署」
 
-把 `deploy/cloudrun` 目录（或整个仓库）推到 Git 仓库，云托管控制台选择「代码部署」并指定 Dockerfile 位置。
+仓库根目录已提供多阶段 `Dockerfile`（云端自动 Maven 打包，无需先提交 jar）和 `.dockerignore`。
+微信云托管控制台「选择代码」→ 绑定 GitHub 仓库 → 选 `LiXinZe0427/shangxiang` / `main` / 端口 `80` 即可；
+**注意：该提示写明「私有仓库请使用 CLI 工具」，如仓库仍为私有，需先改为公开，或改用 `wxcloud run:deploy` CLI 部署。**
 
 ---
 

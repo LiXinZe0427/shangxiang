@@ -1,0 +1,19 @@
+# 构建上下文只保留 server 源码；以下本地目录不发送给 Docker 守护进程
+.git
+.workbuddy
+admin-server
+miniprogram
+assets-backup
+devtools-shots
+deploy
+scripts
+node_modules
+server/target
+**/*.md
+*.miora
+*.genie
+*.png
+*.jpg
+*.log
+.env
+.env.*
